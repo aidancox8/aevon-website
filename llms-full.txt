@@ -1,61 +1,17 @@
 # Aevon: full version
 
-> Full-content companion to llms.txt. The complete text of the Aevon home page,
-> the Cadre page and the Aevon Health page, for LLM crawlers that want the whole
-> story without fetching each page. Last updated 22 November 2026.
+> Full-content companion to llms.txt. The complete text of the Aevon Health home page
+> and the Cadre page, for LLM crawlers that want the whole
+> story without fetching each page. Last updated 5 December 2026.
 
 ## Aevon
 
-Aevon is a Canadian software company. It builds operational software for businesses
-that have outgrown a spreadsheet but are too specific for the large platforms.
-Its product is Cadre: HR and certification tracking software for trades, transport
-and manufacturing employers. It also offers Aevon Health, administrative automation
-for medical clinics in British Columbia and Ontario that works inside the clinic's
-EMR through its own user account, which the clinic creates and can disable at any time. Founded 2026.
-
-## Cadre
-
-HR and certification tracking software for trades, transport and manufacturing.
-Cadre keeps every certification on the employee record, next to onboarding,
-performance reviews and signed policies, so the renewal is already on the calendar
-when the course is done. It notifies the employee and then their supervisor by
-email and Microsoft Teams before a certificate expires. Pricing is one flat monthly
-fee per site with unlimited employees and every module included, month to month,
-quoted by email. Live demo, no signup: https://cadre-demo.web.app/dashboard
-
-### Cadre questions, answered in full
-
-**What is Cadre?**
-
-Cadre is HR and certification tracking software for trades, transport and manufacturing employers, made by Aevon in Canada. Every certification sits on the employee record, next to that person's onboarding, performance reviews and signed policies.
-
-**What does Cadre track for each certification?**
-
-An issue date, a renewal period and an expiry date, per person and per ticket, such as forklift, first aid, fall protection or a driver abstract. The training record and the certification are the same record, so completing the course closes the renewal.
-
-**How does Cadre warn about expiring certificates?**
-
-It notifies the employee and then their supervisor by email and Microsoft Teams before the expiry date, so there is still time to book the course.
-
-**What else is included besides certification tracking?**
-
-Onboarding, performance reviews, policy sign-off and the org chart are part of the same system, not a separate HR add-on.
-
-**How is Cadre priced?**
-
-One flat monthly fee per site, with unlimited employees at that site and every module included. It is month to month. A quote needs only headcount, number of sites and which tickets you track, and is sent by email without a discovery call.
-
-**Can we move from a spreadsheet?**
-
-Yes. Cadre imports from whatever you keep now, the spreadsheet included, and setup is done with you.
-
-**Can I see Cadre before talking to anyone?**
-
-Yes. The live demo at cadre-demo.web.app is the real product with a sample company loaded. No signup is needed.
-
-**Can Cadre show an auditor who is current?**
-
-Yes. You can export who is current as a CSV, filtered by site, by ticket or by status.
+Aevon is a Canadian software company. Its main offer is Aevon Health, administrative
+automation for medical clinics in British Columbia and Ontario that works inside the
+clinic's EMR through its own user account, which the clinic creates and can disable
+at any time. It also makes Cadre, HR and certification tracking software for trades,
+transport and manufacturing employers, and builds custom software for single businesses
+(https://aevon.ca/build.html).
 
 ## Aevon Health
 
@@ -128,6 +84,50 @@ Pricing is per doctor per month, plus a one-time setup fee. Clinics start with 3
 
 Your clinic disables the one EMR account we use, and our access ends.
 
+## Cadre
+
+HR and certification tracking software for trades, transport and manufacturing.
+Cadre keeps every certification on the employee record, next to onboarding,
+performance reviews and signed policies, so the renewal is already on the calendar
+when the course is done. It notifies the employee and then their supervisor by
+email and Microsoft Teams before a certificate expires. Pricing is one flat monthly
+fee per site with unlimited employees and every module included, month to month,
+quoted by email. Live demo, no signup: https://cadre-demo.web.app/dashboard
+
+### Cadre questions, answered in full
+
+**What is Cadre?**
+
+Cadre is HR and certification tracking software for trades, transport and manufacturing employers, made by Aevon in Canada. Every certification sits on the employee record, next to that person's onboarding, performance reviews and signed policies.
+
+**What does Cadre track for each certification?**
+
+An issue date, a renewal period and an expiry date, per person and per ticket, such as forklift, first aid, fall protection or a driver abstract. The training record and the certification are the same record, so completing the course closes the renewal.
+
+**How does Cadre warn about expiring certificates?**
+
+It notifies the employee and then their supervisor by email and Microsoft Teams before the expiry date, so there is still time to book the course.
+
+**What else is included besides certification tracking?**
+
+Onboarding, performance reviews, policy sign-off and the org chart are part of the same system, not a separate HR add-on.
+
+**How is Cadre priced?**
+
+One flat monthly fee per site, with unlimited employees at that site and every module included. It is month to month. A quote needs only headcount, number of sites and which tickets you track, and is sent by email without a discovery call.
+
+**Can we move from a spreadsheet?**
+
+Yes. Cadre imports from whatever you keep now, the spreadsheet included, and setup is done with you.
+
+**Can I see Cadre before talking to anyone?**
+
+Yes. The live demo at cadre-demo.web.app is the real product with a sample company loaded. No signup is needed.
+
+**Can Cadre show an auditor who is current?**
+
+Yes. You can export who is current as a CSV, filtered by site, by ticket or by status.
+
 ## Pages
 
 - [Cadre](https://aevon.ca/cadre.html): what Cadre does, pricing model, and questions answered
@@ -136,10 +136,10 @@ Your clinic disables the one EMR account we use, and our access ends.
 - [COR certification tracking](https://aevon.ca/cor-certification-tracking.html): BC construction COR facts and a free readiness checklist for training and certification records
 - [Software to maintain COR certification](https://aevon.ca/cor-maintenance-software.html): what the records side of COR maintenance needs, plus a free certification expiry calculator
 - [BambooHR certification tracking](https://aevon.ca/bamboohr-certification-tracking.html): Cadre reads the BambooHR staff list (new hires, changes, leavers) and adds certification tracking on top
-- [ADP certification tracking](https://aevon.ca/adp-certification-tracking.html): Cadre keeps its staff list in sync with ADP and adds certification tracking on top. The ADP sync is in pilot and has not been tested against a live ADP account.
+- [ADP certification tracking](https://aevon.ca/adp-certification-tracking.html): Cadre keeps its staff list in sync with ADP and adds certification tracking on top. The ADP sync has not yet been tested against a live ADP account.
 - [Construction training matrix builder](https://aevon.ca/construction-training-matrix.html): free in-browser builder; add workers and tickets, colour-coded expiry dates, CSV export and print, no signup
 - [Live demo](https://cadre-demo.web.app/dashboard): the real product with a sample company loaded, no signup
-- [Aevon Health](https://aevon.ca/health.html): administrative automation for medical clinics in BC and Ontario that works inside the clinic's EMR through its own user account, which the clinic creates and can disable at any time (OSCAR and Avaros, with Accuro and TELUS CHR on request). Three main offers. 1) Automated booking by text and email: patients book, reschedule and cancel by replying to a text or email, a doctor's follow-up request or a recall becomes a booked visit, it goes straight into the EMR schedule, and anything unusual goes to the front desk. 2) Automated referral processing, start to finish: the referral fax is filed to the right chart, the patient gets open times by text or email, picks one, and it is booked. 3) Automated email communications: patient emails to the clinic inbox are read and sorted, appointment requests are handled, common questions get a drafted reply from the clinic's approved answers, and everything else is summarised for staff, with staff in control. Also cancellation backfill from the clinic's own waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice. Clinics start with 30 days at no charge, with free onboarding.
+- [Aevon Health](https://aevon.ca/): administrative automation for medical clinics in BC and Ontario that works inside the clinic's EMR through its own user account, which the clinic creates and can disable at any time (OSCAR and Avaros, with Accuro and TELUS CHR on request). Three main offers. 1) Automated booking by text and email: patients book, reschedule and cancel by replying to a text or email, a doctor's follow-up request or a recall becomes a booked visit, it goes straight into the EMR schedule, and anything unusual goes to the front desk. 2) Automated referral processing, start to finish: the referral fax is filed to the right chart, the patient gets open times by text or email, picks one, and it is booked. 3) Automated email communications: patient emails to the clinic inbox are read and sorted, appointment requests are handled, common questions get a drafted reply from the clinic's approved answers, and everything else is summarised for staff, with staff in control. Also cancellation backfill from the clinic's own waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice. Clinics start with 30 days at no charge, with free onboarding.
 - [How to book follow-up appointments from an OSCAR tickler](https://aevon.ca/oscar-emr-book-follow-up-from-tickler.html): what a tickler holds, and five ways to turn one into a booked visit: by phone, from a recall list, with a booking link, with reminders, or by a text conversation that books.
 - [How to fill a cancelled appointment in OSCAR EMR](https://aevon.ca/oscar-emr-fill-cancelled-appointments.html): step by step using OSCAR's Waiting List and make appt, the limits of the manual way, and the cancellation backfill from Aevon Health
 - [How to track referrals with no response in OSCAR EMR](https://aevon.ca/oscar-emr-referral-follow-up.html): using OSCAR's Consultations screen, what each status means, when rows turn red, how to create a follow-up tickler, and the referral chase list from Aevon Health
