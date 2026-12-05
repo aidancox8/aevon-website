@@ -244,3 +244,15 @@ footer a:hover { color: var(--ink); }
   .price-num { font-size: 36px; }
   footer .wrap { flex-direction: column; gap: 14px; }
 }
+
+/* ---- product switcher: tabs for the three offerings, sits above the section nav ---- */
+.prodbar { border-bottom: 1px solid var(--line); background: rgba(12, 14, 13, 0.55); backdrop-filter: blur(8px); }
+.prodbar-in { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.prodbar-in::-webkit-scrollbar { display: none; }
+.prodbar a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; transition: color 160ms ease, border-color 160ms ease; }
+.prodbar a:hover { color: var(--ink); }
+.prodbar a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+.prodbar a:focus-visible { outline-offset: -3px; border-radius: 6px; }
+@media (max-width: 520px) { .prodbar-in { padding: 0 12px; } .prodbar a { padding: 0 12px; font-size: 13.5px; } }
+.hero { padding-top: 168px; }
+nav + .hero { padding-top: 168px; }
