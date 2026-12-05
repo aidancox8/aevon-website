@@ -507,6 +507,35 @@ body.reduced { display: block; }
 .a { transition: opacity .5s cubic-bezier(.23,1,.32,1), transform .5s cubic-bezier(.23,1,.32,1); }
 .rv { transition: opacity .35s cubic-bezier(.23,1,.32,1), transform .35s cubic-bezier(.23,1,.32,1); }
 @keyframes apin { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+/* move scene: patient moves an appointment by reply; day sheet shows new booking, then old slot released */
+.mvrow { display: grid; grid-template-columns: auto 640px; gap: 72px; align-items: center; justify-content: center; }
+.inner:not(.narrow) #smv .phone { height: 560px; }
+#smv .b.rv:not(.on), #smv .dlv.rv:not(.on) { display: none; }
+#smv .b.rv.on, #smv .dlv.rv.on { animation: mvin .4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes mvin { from { opacity: 0; transform: translateY(10px) scale(.9); } to { opacity: 1; transform: none; } }
+.mvr { position: relative; height: 500px; }
+.mvr .sendp { position: absolute; inset: 0; transition: opacity .35s ease; }
+.mvr .sendp.gone { opacity: 0 !important; transition-delay: 0s !important; }
+.mvs { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.mvs .emr { flex: 1; min-height: 0; }
+.inner:not(.narrow) .mvs .emr, .inner:not(.narrow) .mvs .emr * { font-size: 15px; }
+.inner:not(.narrow) .mvs .e-title { height: 30px; }
+.mvg { flex: 1; min-height: 0; display: grid; grid-template-columns: 56px 1fr 1fr; grid-template-rows: auto 1fr; background: #486ebd; }
+.mvg .colh { grid-column: span 1; }
+.mvg .corner { background: #486ebd; }
+.mvg .lks { display: none; }
+.ap.free { background: #fff; border-style: dashed; }
+.ap.free .nm { color: #465162; font-weight: 400; }
+.lane.on .ap.free { opacity: 0; transition-delay: 0s; }
+.lane.on .ap.free.on { opacity: 1; }
+.lane.on .ap.old.gone { opacity: 0; transition-delay: 0s; }
+.narrow .mvrow { grid-template-columns: 1fr; gap: 10px; justify-items: center; align-content: center; height: 100%; }
+.narrow #smv .phone { height: 280px; }
+.narrow .mvr { width: 100%; height: 232px; }
+.narrow .mvg { grid-template-columns: 40px 1fr 1fr; }
+.narrow .mvg .colh { font-size: 12px; padding: 4px 2px; }
+.narrow .mvg .ap { gap: 3px; padding: 2px 3px; }
+.narrow .mvg .ap .ic2 { display: none; }
 .end .rule { width: 76px; height: 2px; background: var(--accent); margin: 22px auto 0; }
 </style>
 </head>
@@ -585,6 +614,21 @@ body.reduced { display: block; }
           </div>
         </div></section>
 
+        <section class="sc" id="smv"><div class="mvrow">
+          <div class="phone pmv nocomp"><div class="pscreen"><div class="sbar"><span>11:20</span><span class="ico"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a1d21"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1a1d21"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1a1d21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a1d21"/></svg><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a1d21"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#1a1d21"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1a1d21"/></svg></span></div><div class="phead"><span class="back"></span><span class="av">R</span><div><b>Rosewood Clinic</b><small>Text message</small></div></div><div class="thread"><div class="stamp">Today 11:20 am</div><div class="b out typ" id="mvp"><i></i><i></i><i></i></div><div class="b out rv" id="mvq">Can I move my Thursday appointment to next week?</div><div class="dlv rv" id="mvdl">Delivered</div><div class="b in tin typ" id="mvt1"><i></i><i></i><i></i></div><div class="b in rv" id="mvo">Hi Liam, yes. Reply 1 for Mon Jan 4 at 9:30am, 2 for Tue Jan 5 at 1:15pm, or 3 for Thu Jan 7 at 10:00am. Reply OTHER for different times, or STOP to opt out.</div><div class="b out typ" id="mvp2"><i></i><i></i><i></i></div><div class="b out rv" id="mvy">2</div><div class="b in tin typ" id="mvt2"><i></i><i></i><i></i></div><div class="b in rv" id="mvc">Hi Liam, you are moved to Tue Jan 5 at 1:15pm with Dr. Hale at Rosewood Clinic. Your Thu Dec 31 appointment is cancelled. Reply CHANGE if you need a different time.</div></div><div class="compose"><span>Text message</span><i></i></div></div></div>
+          <div class="mvr">
+            <div class="sendp hide-n a" id="mvtimes" style="--d:.4s">
+              <p class="lbl acc">Open times in Dr. Hale&rsquo;s schedule, next week</p>
+              <div class="rcps">
+                <div class="rcp rv" id="mvr1"><span>1 &nbsp;Mon Jan 4, 9:30 am</span><span class="stx">Offered</span></div>
+                <div class="rcp rv" id="mvr2"><span>2 &nbsp;Tue Jan 5, 1:15 pm</span><span class="stx" id="mvr2s" data-init="Offered">Offered</span></div>
+                <div class="rcp rv" id="mvr3"><span>3 &nbsp;Thu Jan 7, 10:00 am</span><span class="stx">Offered</span></div>
+              </div>
+            </div>
+            <div class="mvs rv" id="mvs"></div>
+          </div>
+        </div></section>
+
         <section class="sc" id="s7"><div class="row">
           <div class="phone p7 nocomp"><div class="pscreen"><div class="sbar"><span>10:06</span><span class="ico"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a1d21"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1a1d21"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1a1d21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a1d21"/></svg><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a1d21"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#1a1d21"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1a1d21"/></svg></span></div><div class="phead"><span class="back"></span><span class="av">R</span><div><b>Rosewood Clinic</b><small>Text message</small></div></div><div class="thread"><div class="b out rv" id="y7">I need to talk to the doctor about my results</div><div class="b in tin typ" id="t7"><i></i><i></i><i></i></div><div class="b in rv" id="m7">Thanks. We have passed your message to the team at Rosewood Clinic and someone will call you.</div></div><div class="compose"><span>Text message</span><i></i></div></div></div>
           <div class="s7r rv" id="s7t">
@@ -614,7 +658,7 @@ body.reduced { display: block; }
     <button class="cbtn" id="pp" type="button" aria-label="Pause the demo"><svg class="pp-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z"/></svg><svg class="pp-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l9 6-9 6z"/></svg><span id="pptext">Pause</span></button>
     <button class="cbtn" id="rp" type="button" aria-label="Replay the demo from the start"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5a5.5 5.5 0 1 0 5.2 3.7l-1.5.5A4 4 0 1 1 7 3v2.2l3.3-2.7L7 .5z"/></svg><span>Replay</span></button>
     <div class="bar" id="bar" role="progressbar" aria-label="Demo progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
-    <span class="time" id="time">0:00 / 0:46</span>
+    <span class="time" id="time">0:00 / 0:58</span>
   </div>
 </main>
 
@@ -664,11 +708,32 @@ body.reduced { display: block; }
       (narrow ? '' : '<div class="axis q-col">' + axis + '</div>' + lane(vega, 'q-col')) + '</div>' +
       '<div class="e-foot legend"><span><i class="sw" style="background:#FDFEC7"></i>To Do</span><span><i class="sw" style="background:#00ee00"></i>Here</span><span><i class="sw" style="background:#cccccc"></i>No Show</span><span><i class="sw" style="background:#3ea4e1"></i>Billed</span></div>';
   }
-  function build() { q('#sb').innerHTML = sched(); }
+  function sheet2() {
+    var T0 = 780, P = 90, rows = 6, d = 0;
+    function blk(a) {
+      var s = a[0], dur = a[1], who = a[2], st = a[3], cls = a[4] || '';
+      d += .1;
+      return '<div class="ap ' + st + ' ' + cls + '" style="top:' + ((s - T0) / P * 100) + '%;height:' + (dur / P * 100) + '%;--d:' + d.toFixed(2) + 's">' +
+        '<span class="ic2">' + SYM[st] + '</span><span class="nm">' + who.toUpperCase() + '</span></div>';
+    }
+    function free(s, dur, label) {
+      return '<div class="ap free" id="mvfree" style="top:' + ((s - T0) / P * 100) + '%;height:' + (dur / P * 100) + '%"><span class="nm">' + label + '</span></div>';
+    }
+    var thu = [[810, 15, 'Patel, Vik', 'td'], [840, 15, 'Fraser, Liam', 'td', 'old'], [855, 15, 'Turner, Faye', 'td']].map(blk).join('') + free(840, 15, 'Open 2:00');
+    var tue = [[780, 15, 'Evans, Tara', 'td'], [810, 30, 'Olsen, Britt', 'td']].map(blk).join('') + blk([795, 15, 'Fraser, Liam', 'td', 'n']);
+    var axis = '';
+    for (var i = 0; i < rows; i++) { var m = T0 + i * 15; axis += '<span class="' + (m % 60 === 0 ? 'h' : '') + '">' + fmt(m) + '</span>'; }
+    var lane = function (x) { return '<div class="lane" style="--rows:' + rows + '">' + x + '</div>'; };
+    return '<div class="emr"><div class="e-title">EMR<span class="r">Front desk</span></div>' +
+      '<div class="e-ivory"><b>Hale, Dr.</b><span class="sp">Day sheets</span></div>' +
+      '<div class="mvg"><div class="colh corner"></div><div class="colh">Thu Dec 31</div><div class="colh alt">Tue Jan 5</div>' +
+      '<div class="axis">' + axis + '</div>' + lane(thu) + lane(tue) + '</div></div>';
+  }
+  function build() { q('#sb').innerHTML = sched(); q('#mvs').innerHTML = sheet2(); }
 
   /* ---------- engine ---------- */
-  var STATE = ['on', 'done', 'miss', 'press', 'pick', 'sel', 'bump', 'dn'];
-  var ST = [0, 7.6, 14.8, 21.2, 26.8, 31.8, 37.0, 42.6], TOTAL = 46.8;
+  var STATE = ['on', 'done', 'miss', 'press', 'pick', 'sel', 'bump', 'dn', 'gone'];
+  var ST = [0, 7.6, 14.8, 21.2, 26.8, 31.8, 37.0, 48.6, 54.2], TOTAL = 58.4;
   var CAP = [
     'The doctor assigns the follow-up to Aevon.',
     'The patient gets three real times.',
@@ -676,6 +741,7 @@ body.reduced { display: block; }
     'It is on the doctor’s day sheet.',
     'The task closes itself.',
     'If they ask for mornings, they get mornings.',
+    'Patients can move or cancel by replying. New time booked first, then the old one released.',
     'Anything clinical goes to your front desk.',
     'Assign the follow-up. It gets booked.'
   ];
@@ -813,18 +879,43 @@ body.reduced { display: block; }
   sc(6, 3.9, function () { on('#q1'); });
   sc(6, 3.98, function () { on('#q2'); });
   sc(6, 4.06, function () { on('#q3'); });
-  /* scene 7: a question about results goes to the front desk */
+  /* scene 7: the patient moves an appointment by reply; the new time is booked first, then the old one released */
   sc(7, 0, function () { go(7); });
-  sc(7, .5, function () { on('#y7'); });
-  sc(7, 1.2, function () { on('#t7'); });
-  sc(7, 1.9, function () { off('#t7'); on('#m7'); });
-  sc(7, 2.6, function () { on('#s7t'); });
-  sc(7, 3.0, function () { if (!narrow) cam('#s7t', 1.25, .5, .5); });
-  sc(7, 5.0, function () { camOut(500); });
-  /* scene 8: end card */
+  sc(7, .3, function () { cam('#smv .thread', 1.3, .5, .8); });
+  sc(7, .5, function () { on('#mvp'); });
+  sc(7, 1.1, function () { off('#mvp'); on('#mvq'); on('#mvdl'); });
+  sc(7, 1.6, function () { on('#mvt1'); });
+  sc(7, 2.3, function () { off('#mvt1'); on('#mvo'); });
+  sc(7, 3.8, function () { camOut(700); });
+  sc(7, 4.0, function () { on('#mvr1'); });
+  sc(7, 4.08, function () { on('#mvr2'); });
+  sc(7, 4.16, function () { on('#mvr3'); });
+  sc(7, 4.9, function () { on('#mvp2'); });
+  sc(7, 5.4, function () { off('#mvp2'); on('#mvy'); });
+  sc(7, 5.7, function () { on('#mvr2', 'pick'); txt('#mvr2s', 'Booked'); });
+  sc(7, 6.2, function () { on('#mvtimes', 'gone'); on('#mvs'); });
+  sc(7, 6.4, function () { on('#mvs .lane'); });
+  sc(7, 6.9, function () { cam('#mvs .ap.n', narrow ? 1.2 : 1.35, .5, .5); });
+  sc(7, 7.3, function () { on('#mvs .ap.n'); });
+  sc(7, 7.6, function () { apprStart(); });
+  sc(7, 7.7, function () { curTo('#mvs .ap.n', 700, .3, .6); });
+  sc(7, 8.5, function () { click(); });
+  sc(7, 8.9, function () { on('#mvs .ap.old', 'gone'); on('#mvfree'); });
+  sc(7, 9.6, function () { off('#cur'); cam('#smv .thread', 1.3, .5, .8); });
+  sc(7, 9.7, function () { on('#mvt2'); });
+  sc(7, 10.4, function () { off('#mvt2'); on('#mvc'); });
+  /* scene 8: a question about results goes to the front desk */
   sc(8, 0, function () { go(8); });
-  sc(8, .2, function () { cam(null, 1.05, .5, .5, 3500); });
-  sc(8, 1.4, function () { ctaEl.classList.add('on'); });
+  sc(8, .5, function () { on('#y7'); });
+  sc(8, 1.2, function () { on('#t7'); });
+  sc(8, 1.9, function () { off('#t7'); on('#m7'); });
+  sc(8, 2.6, function () { on('#s7t'); });
+  sc(8, 3.0, function () { if (!narrow) cam('#s7t', 1.25, .5, .5); });
+  sc(8, 5.0, function () { camOut(500); });
+  /* scene 9: end card */
+  sc(9, 0, function () { go(9); });
+  sc(9, .2, function () { cam(null, 1.05, .5, .5, 3500); });
+  sc(9, 1.4, function () { ctaEl.classList.add('on'); });
   cues.sort(function (a, b) { return a.t - b.t || a.i - b.i; });
 
   function reset() {
@@ -913,7 +1004,7 @@ body.reduced { display: block; }
 
   /* ---------- reduced motion: static storyboard ---------- */
   function buildBoard() {
-    var KEY = [7.2, 6.0, 5.0, 4.2, 4.0, 4.6, 4.6, 3.0];
+    var KEY = [7.2, 6.0, 5.0, 4.2, 4.0, 4.6, 10.8, 4.6, 3.0];
     var DET = [
       'An EMR task window. The doctor types Follow-up in 6 weeks, 15 min, picks Aevon Agent from the Assigned to list and saves.',
       'A phone. The text reads: Hi Priya, this is the automated assistant at Rosewood Clinic. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Tue Dec 29 at 10:00am, 2 for Wed Dec 30 at 1:15pm, or 3 for Thu Dec 31 at 9:00am. Reply OTHER for different times, or STOP to opt out.',
@@ -921,11 +1012,12 @@ body.reduced { display: block; }
       'The doctor’s day sheet for Wednesday December 30. A new appointment for Nair, Priya is at 1:15 pm.',
       'The task list. The task for Nair, Priya is now Complete, with the note Booked Wed 30 Dec 13:15 by text.',
       'The patient replies mornings only and gets three morning times: Mon Dec 28 at 9:30am, Wed Dec 30 at 10:15am and Mon Jan 4 at 9:00am.',
+      'The patient, Liam Fraser, texts Can I move my Thursday appointment to next week? He is offered three times and replies 2. Dr. Hale’s day sheets show Liam Fraser booked on Tue Jan 5 at 1:15pm and the Thu Dec 31 slot open again. The confirmation reads: Hi Liam, you are moved to Tue Jan 5 at 1:15pm with Dr. Hale at Rosewood Clinic. Your Thu Dec 31 appointment is cancelled. Reply CHANGE if you need a different time.',
       'The patient writes: I need to talk to the doctor about my results. The task goes to the front desk with those words quoted, and the patient is told the clinic will call.',
       'Assign the follow-up. It gets booked. Your front desk handles only the exceptions.'
     ];
     var ol = q('#boardlist'), frames = [];
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < ST.length; i++) {
       jumpTo((ST[i] + KEY[i]) * 1000);
       var li = document.createElement('li');
       var h = document.createElement('h3');
@@ -935,7 +1027,7 @@ body.reduced { display: block; }
       var cl = inner.cloneNode(true); cl.removeAttribute('id'); qa('[id]', cl).forEach(function (e) { e.removeAttribute('id'); });
       cl.classList.add('nt'); fr.appendChild(cl); li.appendChild(fr); frames.push([fr, cl]);
       var p = document.createElement('p'); p.textContent = DET[i]; li.appendChild(p);
-      if (i === 7) { var a = document.createElement('a'); a.className = 'cta'; a.href = 'https://calendar.app.google/7R7srDKzWrvmLQg37'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Book a 15-minute call'; li.appendChild(a); }
+      if (i === ST.length - 1) { var a = document.createElement('a'); a.className = 'cta'; a.href = 'https://calendar.app.google/7R7srDKzWrvmLQg37'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Book a 15-minute call'; li.appendChild(a); }
       ol.appendChild(li);
     }
     function fit() {
