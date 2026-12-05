@@ -161,7 +161,7 @@
     .log div span { color: var(--accent); display: inline-block; width: 3.4em; margin-left: .5em; }
 
     /* ---- the two offers: text beside its illustration, second row mirrored ---- */
-    .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+    .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding: 40px 0; border-top: 1px solid var(--line); }
     .sec-head + .feature { margin-top: 12px; border-top: 0; }
     .feature.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
     .feature.flip > :first-child { order: 2; }
@@ -192,18 +192,25 @@
 
     /* Each tab has its own reel. One player at a time is mounted, in the panel that is open. Until the
        reel reports ready (and if it never does, or with reduced motion) the link card stays in the box. */
-    .tabplayer { position: relative; max-width: 720px; margin-top: 28px; border: 1px solid var(--line-2); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.4); container-type: inline-size; }
-    .tabplayer .rp-stage iframe { visibility: hidden; }
-    .tabplayer.live .rp-stage iframe { visibility: visible; }
-    .tabplayer .rp-fb { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; color: var(--ink-2); }
-    .tabplayer.live .rp-fb { visibility: hidden; }
-    .tabplayer .rp-fb p { font-size: 17px; max-width: 34ch; }
-    .tabplayer.compact .rp-stage { height: auto; }
-    .tabplayer.compact .rp-fb { position: static; }
+    .tabplayer { position: relative; max-width: 720px; margin-top: 24px; border: 1px solid var(--line-2); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); container-type: inline-size; }
+    .tabplayer .rp-stage { position: absolute; left: 0; top: 0; width: 100%; visibility: hidden; pointer-events: none; }
+    .tabplayer.live .rp-stage { position: relative; visibility: visible; pointer-events: auto; }
+    .tabplayer.live .rp-fb { display: none; }
+    .tabplayer .rp-fb { display: flex; align-items: center; gap: 20px; padding: 16px; }
+    .tabplayer .poster { position: relative; flex: none; width: 168px; height: 94px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--bg); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; padding: 8px; }
+    .poster .pf-doc { position: absolute; left: 10px; top: 10px; width: 22px; height: 28px; border: 1.5px solid var(--ink-3); border-radius: 3px; background: var(--raised); }
+    .poster .pf-b { font-size: 10.5px; line-height: 1.2; padding: 4px 8px; border-radius: 10px; width: fit-content; max-width: 80%; }
+    .poster .pf-b.in { background: #e6e8eb; color: #1a1d21; }
+    .poster .pf-b.out { align-self: flex-end; background: #1c6dc0; color: #fff; font-weight: 700; }
+    .tabplayer .rp-txt p { font-size: 15.5px; color: var(--ink-2); max-width: 46ch; }
+    .rp-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 10px; font-size: 15px; }
+    .rp-btns a { display: inline-flex; align-items: center; min-height: 44px; }
+    @container (max-width: 480px) { .tabplayer .rp-fb { flex-direction: column; align-items: flex-start; } .tabplayer .poster { width: 100%; height: 100px; } }
+    @media (prefers-reduced-motion: reduce) { .tabplayer .rp-play { display: none; } }
 
     .after-custom { margin-top: 28px; color: var(--ink-2); font-size: 16px; max-width: 64ch; }
 
-    .band { margin-top: 48px; padding: 28px 30px; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+    .band { margin-top: 32px; padding: 28px 30px; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
     .band p { color: var(--ink); font-size: 19px; font-weight: 500; max-width: 46ch; }
 
     /* EMRs */
@@ -235,10 +242,16 @@
 
 
     /* ---- three offers: tabs ---- */
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-    .tabs [role=tab] { font: 600 15px/1.2 var(--f-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 12px 20px; min-height: 44px; cursor: pointer; transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
-    .tabs [role=tab]:hover { color: var(--ink); border-color: var(--ink-3); }
-    .tabs [role=tab][aria-selected=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    section, section.tight { padding: 56px 0; }
+    #what { padding-top: 56px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; overflow: visible; border: 0; }
+    .tabs [role=tab] { font: 600 15px/1.2 var(--f-body); color: var(--ink); background: var(--raised); border: 1px solid var(--ink-3); border-radius: 999px; padding: 12px 22px; min-height: 48px; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.4); transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
+    .tabs [role=tab]:hover { background: var(--surface); border-color: var(--accent); }
+    .tabs [role=tab][aria-selected=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(157,191,161,.28); font-weight: 700; }
+    .tabs [role=tab][aria-selected=true]::before { content: "\2713"; margin-right: 8px; }
+    .tabs button[role=tab][aria-selected=true] { color: var(--on-accent); border: 1px solid var(--accent); padding: 12px 22px; margin-bottom: 0; }
+    .tabs button[role=tab][aria-selected=true] b { color: var(--on-accent); }
+    .tabs button[role=tab] { margin-bottom: 0; white-space: normal; }
     .tabs [role=tab]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     [role=tabpanel]:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
     [role=tabpanel] > .feature { border-top: 0; margin-top: 8px; }
@@ -262,7 +275,7 @@
     .offer-faq details { border-top: 1px solid var(--line); }
     .feature.also { margin-top: 24px; }
     .feature.also .lbl { display: block; }
-    @media (max-width: 640px) { .tabs [role=tab] { flex: 1 1 100%; text-align: left; } .art { padding: 10px; } .feature .lead { font-size: 18px; } }
+    @media (max-width: 640px) { .tabs { flex-direction: column; } .tabs [role=tab] { width: 100%; text-align: left; } .art { padding: 10px; } .feature .lead { font-size: 18px; } }
     @media (max-width: 980px) {
       .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; padding: 44px 0; }
       .feature.flip > :first-child { order: 0; }
@@ -295,7 +308,7 @@
   "@type": "Service",
   "name": "Aevon Health",
   "serviceType": "Administrative automation for medical clinics",
-  "description": "Administrative automation for medical clinics that connects to the clinic\'s EMR through its official API. Three main offers: automated booking by text and email (patients book, reschedule and cancel by replying, and a doctor\'s follow-up request becomes a booked visit); automated referral processing from fax to booked visit; and automated email communications (clinic inbox emails are read and sorted, appointment requests handled, common questions answered with drafted replies from the clinic\'s approved answers, everything else summarised for staff). Also cancellation backfill from the clinic waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice.",
+  "description": "Administrative automation for medical clinics that works inside the clinic\'s EMR through its own user account, which the clinic creates and can disable at any time. Three main offers: automated booking by text and email (patients book, reschedule and cancel by replying, and a doctor\'s follow-up request becomes a booked visit); automated referral processing from fax to booked visit; and automated email communications (clinic inbox emails are read and sorted, appointment requests handled, common questions answered with drafted replies from the clinic\'s approved answers, everything else summarised for staff). Also cancellation backfill from the clinic waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice.",
   "url": "https://aevon.ca/health.html",
   "areaServed": [
     {
@@ -410,7 +423,7 @@
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pricing is per physician per month, plus a one-time setup fee. Clinics start with 30 days at no charge, with free onboarding."
+        "text": "Pricing is per doctor per month, plus a one-time setup fee. Clinics start with 30 days at no charge, with free onboarding. We go through the details on a short call."
       }
     },
     {
@@ -514,10 +527,32 @@
 <!-- This strip carries four of the privacy commitments. The full list is in #privacy. -->
 <div class="strip">
   <div class="wrap">
-    <span>Official EMR APIs only</span><span>Patient information hosted in Canada</span>
+    <span>Works through an EMR user your clinic controls</span><span>Patient information hosted in Canada</span>
     <span>Administrative tasks only</span><span>No AI training on clinic data</span>
   </div>
 </div>
+
+<section id="problem" class="tight bt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where the front desk loses time</h2>
+    </div>
+    <div class="grid3">
+      <div>
+        <h3>Booking, one call at a time</h3>
+        <p>Every follow-up, recall, reschedule and cancellation becomes a call or a message someone at the front desk has to handle.</p>
+      </div>
+      <div>
+        <h3>Phone tag</h3>
+        <p>The patient misses the call, calls back during lunch, and the task stays open.</p>
+      </div>
+      <div>
+        <h3>Faxes, inbox and open slots</h3>
+        <p>Referral faxes wait to be filed and booked, the clinic inbox needs sorting, and a cancelled slot often goes unused.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="what" class="bt">
   <div class="wrap">
@@ -546,13 +581,11 @@
               <li>Never decides anything clinical and never books anything urgent</li>
               <li>Sends two reminders, then returns the task to your front desk</li>
             </ul>
-<p class="olinks"><a href="health-demo.html">Try the demo</a> <a href="#reel">Watch the demo at the top of the page</a> <a href="oscar-emr-book-follow-up-from-tickler.html">How to book a follow-up from an OSCAR tickler today</a></p>
+<p class="olinks"><a href="health-demo.html">Try the demo</a> <a href="oscar-emr-book-follow-up-from-tickler.html">How to book a follow-up from an OSCAR tickler today</a></p>
           </div>
           <figure class="ill art"><svg class="sv" viewBox="0 0 360 230" role="img" aria-label="Booking by text and email. A phone shows a text with three time options, numbered 1, 2 and 3, and the patient's reply, 2. An envelope above the arrow shows that email works the same way. The arrow leads to a calendar where one slot is filled and checked." xmlns="http://www.w3.org/2000/svg"><rect class="l" x="20" y="16" width="112" height="200" rx="18"/><path class="l" d="M52 34h48"/><rect class="l f" x="34" y="56" width="84" height="24" rx="12"/><text class="t" x="76" y="73" text-anchor="middle">1</text><rect class="l f a" x="34" y="88" width="84" height="24" rx="12"/><text class="t" x="76" y="105" text-anchor="middle">2</text><rect class="l f" x="34" y="120" width="84" height="24" rx="12"/><text class="t" x="76" y="137" text-anchor="middle">3</text><rect class="fa" x="82" y="166" width="36" height="24" rx="12"/><text class="td" x="100" y="183" text-anchor="middle">2</text><rect class="l" x="146" y="62" width="36" height="26" rx="4"/><path class="l" d="M146 66l18 14 18 -14"/><path class="l a" d="M148 118 H196 m-7 -6 l7 6 l-7 6"/><rect class="l" x="206" y="36" width="134" height="158" rx="12"/><path class="l" d="M206 66H340M236 28v14M310 28v14"/><rect class="l f" x="218" y="80" width="22" height="22" rx="5"/><rect class="l f" x="248" y="80" width="22" height="22" rx="5"/><rect class="l f" x="278" y="80" width="22" height="22" rx="5"/><rect class="l f" x="308" y="80" width="22" height="22" rx="5"/><rect class="l f" x="218" y="114" width="22" height="22" rx="5"/><rect class="l f" x="278" y="114" width="22" height="22" rx="5"/><rect class="l f" x="308" y="114" width="22" height="22" rx="5"/><rect class="l f" x="218" y="148" width="22" height="22" rx="5"/><rect class="l f" x="248" y="148" width="22" height="22" rx="5"/><rect class="l f" x="278" y="148" width="22" height="22" rx="5"/><rect class="l f" x="308" y="148" width="22" height="22" rx="5"/><rect class="fa" x="248" y="114" width="22" height="22" rx="5"/><path class="ld" d="M253 125l4 4 8 -9"/></svg></figure>
         </div>
-        <div class="reel-slot tabplayer" data-reel="health-followup-reel.html" data-title="Booking by text and email demo, self-playing">
-          <div class="rp-stage"><div class="rp-fb"><p>Watch it work: a short self-playing demo with fictional names.</p><a class="btn btn-ghost" href="health-followup-reel.html" target="_blank" rel="noopener">Watch it work</a></div></div>
-        </div>
+        <p class="reel-back"><a href="#reel">Watch the booking demo above</a></p>
         <div class="offer-faq">
         <details><summary>How do patients book, reschedule or cancel?</summary><p>Patients reply to a text or email from your clinic to book, reschedule or cancel. The change goes straight into the EMR schedule. Anything unusual goes to your front desk.</p></details>
         </div>
@@ -579,7 +612,11 @@
           <figure class="ill art"><svg class="sv" viewBox="0 0 360 230" role="img" aria-label="Referral processing from fax to booked visit. A fax page goes to the patient's chart folder. The patient is sent open times by text or email. The patient picks one and it becomes a booked slot on the calendar." xmlns="http://www.w3.org/2000/svg"><path class="l f" d="M18 70h38l12 12v62H18z"/><path class="l" d="M56 70v12h12M27 98h32M27 110h32M27 122h22"/><path class="l a" d="M76 110 H100 m-7 -6 l7 6 l-7 6"/><path class="l f" d="M104 84h24l8 10h28v54h-60z"/><circle class="l a" cx="134" cy="112" r="8"/><path class="l a" d="M120 134c2-8 24-8 28 0"/><path class="l a" d="M172 110 H196 m-7 -6 l7 6 l-7 6"/><rect class="l f" x="200" y="74" width="62" height="66" rx="12"/><path class="l" d="M212 94h38M212 106h38M212 118h24"/><path class="l f" d="M214 140l-4 12 14 -12"/><path class="l a" d="M272 110 H296 m-7 -6 l7 6 l-7 6"/><rect class="l" x="300" y="76" width="48" height="62" rx="8"/><path class="l" d="M300 94h48"/><rect class="fa" x="310" y="104" width="14" height="14" rx="3"/><path class="ld" d="M313 111l3 3 5 -6"/><text class="t" x="43" y="176" text-anchor="middle">Fax</text><text class="t" x="134" y="176" text-anchor="middle">Chart</text><text class="t" x="231" y="176" text-anchor="middle">Open times</text><text class="t" x="324" y="176" text-anchor="middle">Booked</text><text class="t2" x="180" y="214" text-anchor="middle">Text or email, patient picks</text></svg></figure>
         </div>
         <div class="reel-slot tabplayer" data-reel="health-reel.html" data-title="Referral from fax to booked demo, self-playing">
-          <div class="rp-stage"><div class="rp-fb"><p>Watch it work: a short self-playing demo with fictional names.</p><a class="btn btn-ghost" href="health-reel.html" target="_blank" rel="noopener">Watch it work</a></div></div>
+          <div class="rp-stage"></div>
+          <div class="rp-fb">
+            <div class="poster" aria-hidden="true"><span class="pf-b in">Open times for Dr. Hale</span><span class="pf-b out">2</span></div>
+            <div class="rp-txt"><p>A referral fax is filed, the patient picks a time by text, and it is booked. A short self-playing demo with fictional names.</p><div class="rp-btns"><button type="button" class="btn btn-primary btn-sm rp-play">Play the demo</button> <a href="health-reel.html" target="_blank" rel="noopener">Open it in a new tab</a></div></div>
+          </div>
         </div>
         <div class="offer-faq">
         <details><summary>How does a new referral get booked?</summary><p>The referral fax is filed to the right chart. The patient is offered open times by text or email and picks one, and the appointment is booked. A referral that meets all your clinic's rules is booked and the confirmation and welcome email go out. If anything is missing or unusual, it goes to your staff. If there is no consent to text or email on file, your staff get a task to make the first call instead.</p></details>
@@ -606,7 +643,11 @@
           <figure class="ill art"><svg class="sv" viewBox="0 0 360 230" role="img" aria-label="Email communications. An envelope from the clinic inbox is read and sorted into three places: an appointment request that is handled on the calendar, a drafted reply to a common question that staff approve, and a short summary for staff of everything else." xmlns="http://www.w3.org/2000/svg"><rect class="l f" x="16" y="88" width="76" height="56" rx="8"/><path class="l" d="M16 96l38 28 38 -28"/><path class="l a" d="M98 116C122 116 124 44 142 44M98 116H142M98 116C122 116 124 188 142 188"/><rect class="l f" x="146" y="18" width="198" height="52" rx="10"/><rect class="l" x="160" y="32" width="24" height="24" rx="5"/><path class="l" d="M160 40h24"/><rect class="fa" x="166" y="46" width="6" height="6" rx="1"/><text class="t" x="196" y="49">Appointment handled</text><rect class="l f" x="146" y="90" width="198" height="52" rx="10"/><path class="l" d="M162 106h22M162 114h22M162 122h14"/><text class="t" x="196" y="121">Drafted reply</text><circle class="fa" cx="326" cy="116" r="9"/><path class="ld" d="M321 116l3 3 6 -7"/><rect class="l f" x="146" y="162" width="198" height="52" rx="10"/><path class="l" d="M162 178h22M162 188h22M162 198h14"/><text class="t" x="196" y="193">Summary for staff</text></svg></figure>
         </div>
         <div class="reel-slot tabplayer" data-reel="health-email-reel.html" data-title="Email communications demo, self-playing">
-          <div class="rp-stage"><div class="rp-fb"><p>Watch it work: a short self-playing demo with fictional names.</p><a class="btn btn-ghost" href="health-email-reel.html" target="_blank" rel="noopener">Watch it work</a></div></div>
+          <div class="rp-stage"></div>
+          <div class="rp-fb">
+            <div class="poster" aria-hidden="true"><span class="pf-b in">Can I move my visit?</span><span class="pf-b out">Draft ready for staff</span></div>
+            <div class="rp-txt"><p>A patient email is read, sorted and answered or summarised for staff. A short self-playing demo with fictional names.</p><div class="rp-btns"><button type="button" class="btn btn-primary btn-sm rp-play">Play the demo</button> <a href="health-email-reel.html" target="_blank" rel="noopener">Open it in a new tab</a></div></div>
+          </div>
         </div>
         <div class="offer-faq">
         <details><summary>What does it do with our clinic inbox?</summary><p>Aevon reads patient emails sent to your clinic inbox and sorts them. Appointment requests to book, reschedule or cancel are handled. Common questions get a drafted reply built from answers your clinic has approved. Everything else is summarised for your staff. Staff review and approve drafts. It handles administrative work only and gives no clinical advice.</p></details>
@@ -665,38 +706,16 @@
   </div>
 </section>
 
-<section id="problem" class="tight">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Where the front desk loses time</h2>
-    </div>
-    <div class="grid3">
-      <div>
-        <h3>Booking, one call at a time</h3>
-        <p>Every follow-up, recall, reschedule and cancellation becomes a call or a message someone at the front desk has to handle.</p>
-      </div>
-      <div>
-        <h3>Phone tag</h3>
-        <p>The patient misses the call, calls back during lunch, and the task stays open.</p>
-      </div>
-      <div>
-        <h3>Faxes, inbox and open slots</h3>
-        <p>Referral faxes wait to be filed and booked, the clinic inbox needs sorting, and a cancelled slot often goes unused.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="emrs" class="tight bt">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Works inside your EMR: OSCAR, with Accuro and TELUS CHR on request.</h2>
-      <p class="lede">We connect through each EMR's official API, so support is added one EMR at a time.</p>
+      <h2>Works inside your EMR: OSCAR and Avaros, with Accuro and TELUS CHR on request.</h2>
+      <p class="lede">Aevon works inside the EMR through its own user account. Your clinic creates that account and can disable it at any time. Support is added one EMR at a time.</p>
     </div>
     <ul class="emr">
       <li class="now"><b>OSCAR</b></li>
-      <li><b>Accuro</b></li>
-      <li><b>TELUS CHR</b></li>
+      <li class="now"><b>Avaros</b></li>
+      <li><b>Accuro and TELUS CHR</b><span>On request</span></li>
     </ul>
     <p class="after">If your clinic uses a different EMR, email <a href="mailto:hello@aevon.ca">hello@aevon.ca</a> and tell us which one.</p>
   </div>
@@ -750,7 +769,7 @@
       </details>
       <details>
         <summary>What does it cost?</summary>
-        <p>Pricing is per physician per month, plus a one-time setup fee. Clinics start with 30 days at no charge, with free onboarding.</p>
+        <p>Pricing is per doctor per month, plus a one-time setup fee. Clinics start with 30 days at no charge, with free onboarding. We go through the details on a short call.</p>
       </details>
       <details>
         <summary>What if we want to stop?</summary>
@@ -927,43 +946,43 @@
     clearTimeout(act.timer);
     if (act.io) act.io.disconnect();
     if (act.frame && act.frame.parentNode) act.frame.parentNode.removeChild(act.frame);
-    act.box.classList.remove('live');
+    act.box.classList.remove('live'); act.box.classList.remove('open');
+    var pb = act.box.querySelector('.rp-play'); if (pb) pb.textContent = 'Play the demo';
     act = null;
     holdHero(false);
   }
   function mountFor(panel) {
-    var box = panel && panel.querySelector('.reel-slot');
-    if (act && act.box === box) return;
     unmount();
+    var box = panel && panel.querySelector('.reel-slot');
     if (!box) return;
-    if (reduced) { box.classList.add('compact'); return; }
-    var a = act = { box: box, frame: null, ready: false, vis: false, io: null, timer: null };
-    function send() {
-      if (a.frame && a.ready && a.frame.contentWindow) a.frame.contentWindow.postMessage({ aevonReel: 'visible', v: a.vis }, location.origin);
-    }
-    function create() {
-      if (a.frame || act !== a) return;
+    var btn = box.querySelector('.rp-play');
+    if (!btn) return;
+    btn.onclick = function () {
+      if (act) return;
+      var a = act = { box: box, frame: null, ready: false, vis: true, io: null, timer: null };
+      a.send = function () {
+        if (a.frame && a.ready && a.frame.contentWindow) a.frame.contentWindow.postMessage({ aevonReel: 'visible', v: a.vis }, location.origin);
+      };
+      box.classList.add('open');
       a.frame = document.createElement('iframe');
       a.frame.title = box.getAttribute('data-title');
       a.frame.src = box.getAttribute('data-reel');
       box.querySelector('.rp-stage').appendChild(a.frame);
+      btn.textContent = 'Loading';
       a.timer = setTimeout(function () {
         if (a.ready) return;
         if (a.frame && a.frame.parentNode) a.frame.parentNode.removeChild(a.frame);
-        a.frame = null;
+        a.frame = null; box.classList.remove('open'); btn.textContent = 'Play the demo'; act = null;
       }, 6000);
-    }
-    a.send = send;
-    if ('IntersectionObserver' in window) {
-      a.io = new IntersectionObserver(function (es) {
-        var near = es[es.length - 1].isIntersecting;
-        a.vis = near;
-        if (near) create();
-        holdHero(near && a.ready);
-        send();
-      }, { rootMargin: '200px 0px 60% 0px', threshold: 0 });
-      a.io.observe(box);
-    } else { a.vis = true; create(); }
+      if ('IntersectionObserver' in window) {
+        a.io = new IntersectionObserver(function (es) {
+          a.vis = es[es.length - 1].isIntersecting;
+          holdHero(a.vis && a.ready);
+          a.send();
+        }, { rootMargin: '0px 0px 60% 0px', threshold: 0 });
+        a.io.observe(box);
+      }
+    };
   }
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !act || !act.frame || e.source !== act.frame.contentWindow) return;
