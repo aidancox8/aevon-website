@@ -32,9 +32,9 @@ appointment is booked. It is the full process including the booking, not only so
 the fax. Anything missing or unusual goes to staff.
 
 3. Automated email communications. Patient emails to the clinic inbox are read and
-sorted. Appointment requests (book, reschedule, cancel) are handled. Common questions
-get a drafted reply from the clinic's approved answers. Everything else is summarised
-for staff. Staff stay in control through drafts and approvals.
+sorted. Appointment requests (book, reschedule, cancel) become changes in the EMR. Replies
+come from the clinic's approved answers and go out on their own or wait as drafts for
+staff, as the clinic chooses. Clinical questions go to staff.
 
 Also, cancellation backfill fills cancelled appointments from the clinic's own
 waitlist. A task marked urgent, a patient with no consent on file, and any message
@@ -74,7 +74,7 @@ No. It works alongside your EMR and does not replace it. If you use an online bo
 
 **How does a new referral get booked?**
 
-If the patient has agreed to texts with your clinic, they are offered times your clinic allows, by text. If there is no consent to text on file, your staff get a task to make the first call instead. When a patient picks a time, a referral that meets all your clinic's rules is booked and the confirmation and welcome email go out. If anything is missing or unusual, it goes to your staff.
+If the patient has agreed to texts with your clinic, they are offered times your clinic allows, by text. If there is no consent to text on file, your staff get a task to make the first call instead. When a patient picks a time, a referral that meets all your clinic's rules is booked. If anything is missing or unusual, it goes to your staff.
 
 **What does it cost?**
 
@@ -139,7 +139,7 @@ Yes. You can export who is current as a CSV, filtered by site, by ticket or by s
 - [ADP certification tracking](https://aevon.ca/adp-certification-tracking.html): Cadre keeps its staff list in sync with ADP and adds certification tracking on top. The ADP sync has not yet been tested against a live ADP account.
 - [Construction training matrix builder](https://aevon.ca/construction-training-matrix.html): free in-browser builder; add workers and tickets, colour-coded expiry dates, CSV export and print, no signup
 - [Live demo](https://cadre-demo.web.app/dashboard): the real product with a sample company loaded, no signup
-- [Aevon Health](https://aevon.ca/): administrative automation for medical clinics in BC and Ontario that works inside the clinic's EMR through its own user account, which the clinic creates and can disable at any time (OSCAR and Avaros, with Accuro and TELUS CHR on request). Three main offers. 1) Automated booking by text and email: patients book, reschedule and cancel by replying to a text or email, a doctor's follow-up request or a recall becomes a booked visit, it goes straight into the EMR schedule, and anything unusual goes to the front desk. 2) Automated referral processing, start to finish: the referral fax is filed to the right chart, the patient gets open times by text or email, picks one, and it is booked. 3) Automated email communications: patient emails to the clinic inbox are read and sorted, appointment requests are handled, common questions get a drafted reply from the clinic's approved answers, and everything else is summarised for staff, with staff in control. Also cancellation backfill from the clinic's own waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice. Clinics start with 30 days at no charge, with free onboarding.
+- [Aevon Health](https://aevon.ca/): administrative automation for medical clinics in BC and Ontario that works inside the clinic's EMR through its own user account, which the clinic creates and can disable at any time (OSCAR and Avaros, with Accuro and TELUS CHR on request). Three main offers. 1) Automated booking by text and email: patients book, reschedule and cancel by replying to a text or email, a doctor's follow-up request or a recall becomes a booked visit, it goes straight into the EMR schedule, and anything unusual goes to the front desk. 2) Automated referral processing, start to finish: the referral fax is filed to the right chart, the patient gets open times by text or email, picks one, and it is booked. 3) Automated email communications: patient emails to the clinic inbox are read and sorted, appointment requests are handled, common questions get a reply from the clinic's approved answers that goes out on its own or waits as a draft for staff, as the clinic chooses, and clinical questions go to staff. Also cancellation backfill from the clinic's own waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice. Clinics start with 30 days at no charge, with free onboarding.
 - [How to book follow-up appointments from an OSCAR tickler](https://aevon.ca/oscar-emr-book-follow-up-from-tickler.html): what a tickler holds, and five ways to turn one into a booked visit: by phone, from a recall list, with a booking link, with reminders, or by a text conversation that books.
 - [How to fill a cancelled appointment in OSCAR EMR](https://aevon.ca/oscar-emr-fill-cancelled-appointments.html): step by step using OSCAR's Waiting List and make appt, the limits of the manual way, and the cancellation backfill from Aevon Health
 - [How to track referrals with no response in OSCAR EMR](https://aevon.ca/oscar-emr-referral-follow-up.html): using OSCAR's Consultations screen, what each status means, when rows turn red, how to create a follow-up tickler, and the referral chase list from Aevon Health
