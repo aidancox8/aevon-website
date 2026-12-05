@@ -28,17 +28,18 @@
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--ink); font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
-body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding: 12px 16px 14px; overflow-x: hidden; }
-body.embed { min-height: 0; padding: 0; }
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 10px 14px 10px; overflow: hidden; }
+body.embed { height: auto; min-height: 0; padding: 0; overflow-x: hidden; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-.reel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 1400px; margin: 0 auto; }
-.top { display: flex; align-items: center; min-height: 26px; }
+.reel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 1400px; margin: 0 auto; }
+.top { display: none; }
 .note { font-size: 13.5px; color: var(--ink-2); }
-.stagewrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.stagewrap { flex: 1; min-height: 0; position: relative; }
+body:not(.embed) .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .stage { position: relative; overflow: hidden; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg); box-shadow: 0 24px 60px rgba(0,0,0,.45); flex: none; }
-.caption { min-height: 2.7em; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(17px, 2vw, 26px); font-weight: 600; letter-spacing: -.012em; line-height: 1.3; color: var(--ink); text-wrap: balance; transition: opacity .2s ease; padding: 0 4px; }
-.controls { display: flex; align-items: center; gap: 10px; }
+.caption { flex: none; height: 2.6em; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(15px, min(2vw, 3.6vh), 26px); font-weight: 600; letter-spacing: -.012em; line-height: 1.3; color: var(--ink); text-wrap: balance; transition: opacity .2s ease; padding: 0 4px; }
+.controls { flex: none; display: flex; align-items: center; gap: 10px; }
 .cbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 14px; font: 600 14px/1 var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer; }
 .cbtn:hover { border-color: var(--ink-2); }
 .cbtn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
@@ -48,13 +49,13 @@ body.embed { min-height: 0; padding: 0; }
 .bar { flex: 1; height: 4px; border-radius: 2px; background: var(--line-2); overflow: hidden; min-width: 40px; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
 .time { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
-@media (max-width: 639px) { .cbtn span { display: none; } .cbtn { padding: 0; width: 44px; } .time { display: none; } }
+@media (max-width: 639px) { .caption { height: 3.9em; } .cbtn span { display: none; } .cbtn { padding: 0; width: 44px; } .time { display: none; } }
 
 /* Embedded in the page: fixed chrome heights, so the page can reserve the final height up front. */
 body.embed .reel { max-width: none; gap: 0; padding: 10px 0 12px; }
 body.embed .top { display: none; }
 body.embed .stagewrap { flex: none; display: block; }
-body.embed .stage { border: 0; border-radius: 0; box-shadow: none; }
+body.embed .stage { position: relative; border: 0; border-radius: 0; box-shadow: none; }
 body.embed .caption { height: 58px; min-height: 0; margin-top: 10px; padding: 0 14px; }
 /* Embedded in the health page the player bar is not shown. It stays in the page for keyboard and
    screen reader users, and appears over the bottom edge only while one of its buttons has focus. */
@@ -256,7 +257,6 @@ body.embed .controls:focus-within { opacity: 1; pointer-events: auto; }
 .narrow .thread { padding: 8px 12px 10px; gap: 6px; }
 .narrow .b { font-size: 15px; padding: 7px 12px; }
 .narrow .compose { display: none; }
-.narrow #s4 .phone { height: 286px; }
 .narrow .hide-n { display: none; }
 .sendp { display: grid; gap: 16px; align-content: center; }
 .counter { font-size: 26px; color: var(--ink-2); } .counter b { display: inline-block; vertical-align: -.1em; font-size: 78px; font-weight: 600; color: var(--ink); letter-spacing: -.03em; line-height: 1; margin: 0 .22em 0 .2em; }
@@ -331,7 +331,7 @@ body.embed .controls:focus-within { opacity: 1; pointer-events: auto; }
 .narrow .win.dense .ic { width: 18px; height: 18px; }
 .narrow .win.dense .panel-h { padding: 8px 14px; font-size: 14px; }
 .narrow .win.dense .line.miss .ic::after { font-size: 12px; }
-.narrow #s3 .line { padding: 8px 0; font-size: 15px; }
+.narrow #s3 .line { padding: 5px 0; font-size: 15px; } .narrow #s3 .slotcard .big { font-size: 32px; } .narrow #s3 .slotcard p { font-size: 14px; margin-top: 4px; } .narrow #s3 .slotcard .rule3 { font-size: 13px; }
 .fbtn { display: block; width: fit-content; margin-top: 8px; padding: 7px 14px; border-radius: 9px; background: #1c6dc0; color: #fff; font-weight: 700; font-size: 15px; }
 .ackc { border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); padding: 16px 22px; }
 .ackc .ackh { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--f-body); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
@@ -339,7 +339,6 @@ body.embed .controls:focus-within { opacity: 1; pointer-events: auto; }
 .ackc b { display: block; margin-top: 8px; font-size: 24px; font-weight: 600; }
 .ackc p { margin-top: 6px; font-size: 20px; color: var(--ink-2); line-height: 1.35; }
 .narrow .ackc { padding: 10px 14px; border-radius: 10px; width: 100%; } .narrow .ackc b { font-size: 16px; margin-top: 4px; } .narrow .ackc p { font-size: 14px; } .narrow .ackc .ackh { font-size: 12px; }
-.narrow #s4 .phone, .narrow #s6 .phone { height: 330px; }
 .sendp .lbl { line-height: 1.4; text-transform: none; font-size: 15px; letter-spacing: .02em; }
 .narrow .sendp .lbl { font-size: 12px; }
 .rcp.pick { border-color: var(--accent); background: rgba(157,191,161,.1); }
@@ -375,6 +374,22 @@ body.embed .controls:focus-within { opacity: 1; pointer-events: auto; }
 .narrow .s7R .phone.s7ph { width: 282px; height: 356px; }
 .narrow .s7rule .panel-h { font-size: 16px; padding: 10px 14px; } .narrow .s7rule .lines { padding: 4px 14px 8px; } .narrow .s7rule .line { font-size: 16px; padding: 11px 0; }
 .narrow .s7lbl { font-size: 16px; }
+#s4 .s4w { margin: auto; width: 100%; max-width: 980px; }
+#s4 .emr, #s4 .emr * { font-size: 18px; }
+#s4 .emr .e-title { height: 32px; }
+#s4 .tk h2 { font-size: 28px; }
+#s4 .tktbl td, #s4 .tktbl th { padding: 12px 12px; }
+#s4 .tktbl td { white-space: normal; }
+#s4 .tk-body { padding: 18px 20px; }
+.narrow #s4 .emr, .narrow #s4 .emr * { font-size: 14px; } .narrow #s4 .tk h2 { font-size: 20px; } .narrow #s4 .tktbl td, .narrow #s4 .tktbl th { padding: 8px 6px; } .narrow #s4 .tk-body { padding: 10px; }
+.narrow #s4 .tktbl { table-layout: fixed; } .narrow #s4 .tktbl th:nth-child(1) { width: 28%; } .narrow #s4 .tktbl th:nth-child(3) { width: 19%; } .narrow #s4 .tktbl td { overflow-wrap: anywhere; }
+.narrow .s4flag { display: block; width: fit-content; margin-bottom: 4px; }
+.narrow #s4 .tktbl th { white-space: normal; }
+.s4flag { display: inline-block; padding: 2px 10px; border-radius: 5px; background: #d9edf7; color: #1f5b87; font-weight: 700; }
+#s5 .b.in.offer { font-size: 15px; line-height: 1.38; max-width: 94%; }
+.narrow #s5 .b.in.offer { font-size: 12.5px; padding: 6px 10px; }
+.narrow #s5 .phone { height: 410px; }
+.narrow #s5 .sendp { display: none; }
 .end .sub2 { margin-top: 12px; font-size: 20px; color: var(--ink-3); }
 .narrow .end .sub2 { font-size: 14px; }
 
@@ -402,7 +417,7 @@ body.embed .controls:focus-within { opacity: 1; pointer-events: auto; }
 @media (max-width: 760px) { .board ol { grid-template-columns: 1fr; } }
 body.reduced .reel { display: none; }
 body.reduced .board { display: block; }
-body.reduced { display: block; }
+body.reduced { display: block; height: auto; overflow: auto; }
 
 /* ---------- motion layer: camera, cursor, arriving rows, typing, checks ---------- */
 /* each scene is its own camera: it eases in, then zooms and pans to what matters */
@@ -466,58 +481,49 @@ body.reduced { display: block; }
         <section class="sc" id="s2"><div class="emr inbox a" id="ia"></div></section>
 
         <section class="sc" id="s3"><div class="split">
-          <div class="slotcard a" style="--d:.2s"><span class="lbl acc">Referral received</span><div class="big">Tran, Olivia</div><p>From Dr. Quinn&rsquo;s office</p><p class="rule3">Clinic rule: new referrals to Dr. Hale, New consult</p></div>
+          <div class="slotcard a" style="--d:.2s"><span class="lbl acc">Referral received</span><div class="big">Park, Ken</div><p>From Dr. Patel&rsquo;s office</p><p class="rule3">Clinic rule: new referrals to Dr. Hale, New consult</p></div>
           <div class="win a" style="--d:.4s">
             <div class="panel-h"><span class="live"></span>Aevon checks the clinic&rsquo;s required list</div>
-            <div class="lines"><div class="line rv" id="c1"><span class="ic"></span><span id="c1t" data-init="Patient name">Patient name</span></div><div class="line rv" id="c2"><span class="ic"></span><span id="c2t" data-init="Date of birth">Date of birth</span></div><div class="line rv" id="c3"><span class="ic"></span><span id="c3t" data-init="Health number">Health number</span></div><div class="line rv" id="c4"><span class="ic"></span><span id="c4t" data-init="Phone number">Phone number</span></div><div class="line rv" id="c5"><span class="ic"></span><span id="c5t" data-init="Reason for referral present">Reason for referral present</span></div><div class="line rv" id="c6"><span class="ic"></span><span id="c6t" data-init="Recent report attached: missing">Recent report attached: missing</span></div></div>
+            <div class="lines"><div class="line rv" id="c1"><span class="ic"></span><span id="c1t" data-init="Patient name">Patient name</span></div><div class="line rv" id="c2"><span class="ic"></span><span id="c2t" data-init="Date of birth">Date of birth</span></div><div class="line rv" id="c3"><span class="ic"></span><span id="c3t" data-init="Health number">Health number</span></div><div class="line rv" id="c4"><span class="ic"></span><span id="c4t" data-init="Phone number">Phone number</span></div><div class="line rv" id="c5"><span class="ic"></span><span id="c5t" data-init="Reason for referral present">Reason for referral present</span></div><div class="line rv" id="c6"><span class="ic"></span><span id="c6t" data-init="Recent report attached">Recent report attached</span></div></div>
           </div>
         </div></section>
 
-        <section class="sc" id="s4"><div class="row">
-          <div class="phone s4p"><div class="pscreen"><div class="sbar"><span>9:41</span><span class="ico"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a1d21"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1a1d21"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1a1d21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a1d21"/></svg><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a1d21"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#1a1d21"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1a1d21"/></svg></span></div><div class="phead"><span class="back"></span><span class="av">Y</span><div><b>Your Clinic</b><small>555-0142</small></div></div><div class="thread"><div class="stamp">Today 9:41 am</div><div class="b in typ tin" id="t4"><i></i><i></i><i></i></div><div class="b in rv" id="m4">Hi Olivia, Your Clinic has received your referral. Please complete this short form before we book you.<span class="fbtn">Complete the form</span></div></div></div></div>
-          <div class="sendp a" style="--d:.4s">
-            <p class="lbl acc">Two things go out at once</p>
-            <div class="ackc rv" id="ack"><div class="ackh"><span>To the referring office</span><span class="stx">Sent</span></div><b>Dr. Quinn&rsquo;s office</b><p>Referral received. We will contact the patient to book. Still needed: the recent report.</p></div>
-            <div class="ackc hide-n rv" id="ptc"><div class="ackh"><span>To the patient, by text</span><span class="stx">Sent</span></div><b>Tran, Olivia</b><p>Consent to text: on file. A short form to complete before booking.</p></div>
-          </div>
-        </div></section>
-
-        <section class="sc" id="s5"><div class="split s5">
-          <div class="emr inbox mini a" id="ib"></div>
-          <div class="win dense a" style="--d:.3s">
-            <div class="panel-h"><span class="live"></span>Aevon activity</div>
-            <div class="lines">
-              <div class="line rv" id="f1"><span class="ic"></span><span>Short form: <b>Completed</b></span></div>
-              <div class="line rv" id="f2"><span class="ic"></span><span>New document attached to the same referral</span></div>
-              <div class="line rv" id="d1"><span class="ic"></span><span id="d1t" data-init="Patient name">Patient name</span></div><div class="line rv" id="d2"><span class="ic"></span><span id="d2t" data-init="Date of birth">Date of birth</span></div><div class="line rv" id="d3"><span class="ic"></span><span id="d3t" data-init="Health number">Health number</span></div><div class="line rv" id="d4"><span class="ic"></span><span id="d4t" data-init="Phone number">Phone number</span></div><div class="line rv" id="d5"><span class="ic"></span><span id="d5t" data-init="Reason for referral present">Reason for referral present</span></div><div class="line rv" id="d6"><span class="ic"></span><span id="d6t" data-init="Recent report attached: missing">Recent report attached: missing</span></div>
+        <section class="sc" id="s4"><div class="s4w a" style="--d:.2s">
+          <p class="s7lbl">On your front desk list</p>
+          <div class="emr tk">
+            <div class="e-title">EMR<span class="r">Front desk</span></div>
+            <div class="tk-body">
+              <h2>Tickler</h2>
+              <table class="tktbl"><thead><tr><th>Demographic Name</th><th class="hn">Creator</th><th>Status</th><th>Message</th></tr></thead>
+              <tbody><tr id="akrow"><td>Park, Ken</td><td class="hn">Aevon, Service</td><td>Active</td><td><span class="s4flag">Acknowledgement to send</span> Dr. Patel&rsquo;s office</td></tr></tbody></table>
             </div>
           </div>
         </div></section>
 
-        <section class="sc" id="s6"><div class="row">
-          <div class="phone s6p"><div class="pscreen"><div class="sbar"><span>9:52</span><span class="ico"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a1d21"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1a1d21"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1a1d21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a1d21"/></svg><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a1d21"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#1a1d21"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1a1d21"/></svg></span></div><div class="phead"><span class="back"></span><span class="av">Y</span><div><b>Your Clinic</b><small>555-0142</small></div></div><div class="thread"><div class="stamp">Today 9:52 am</div><div class="b in typ tin" id="t6"><i></i><i></i><i></i></div><div class="b in rv" id="m6">Dr. Hale has these times: Thu 10:40 am, Fri 2:20 pm, Mon 9:00 am. Reply 1, 2 or 3.</div><div class="b out typ" id="typ"><i></i><i></i><i></i></div><div class="b out rv" id="y6">1</div><div class="dlv rv" id="dlv">Delivered</div></div></div></div>
+        <section class="sc" id="s5"><div class="row">
+          <div class="phone s6p"><div class="pscreen"><div class="sbar"><span>9:41</span><span class="ico"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a1d21"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1a1d21"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1a1d21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a1d21"/></svg><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a1d21"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#1a1d21"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1a1d21"/></svg></span></div><div class="phead"><span class="back"></span><span class="av">R</span><div><b>Rosewood Clinic</b><small>555-0142</small></div></div><div class="thread"><div class="stamp">Today 9:41 am</div><div class="b in typ tin" id="t6"><i></i><i></i><i></i></div><div class="b in rv offer" id="m6">Hi Ken, this is the automated assistant at Rosewood Clinic. Dr. Patel referred you to Dr. Hale for a consultation. Reply 1 for Tue Jan 5 at 9:30am, 2 for Wed Jan 6 at 1:15pm, or 3 for Fri Jan 8 at 10:00am. Reply OTHER for different times, or STOP to opt out. Rosewood Clinic, 210 King St, 555-0142</div><div class="b out typ" id="typ"><i></i><i></i><i></i></div><div class="b out rv" id="y6">2</div><div class="dlv rv" id="dlv">Delivered</div></div></div></div>
           <div class="sendp a" style="--d:.4s">
             <p class="lbl acc hide-n">Clinic rule: new referrals to Dr. Hale, New consult</p>
             <span class="nohd">Consent to text: on file</span>
             <div class="counter">Times offered</div>
             <div class="rcps">
-              <div class="rcp rv" id="o1"><span>1 &nbsp;Thu 10:40 am</span><span class="stx" data-init="Offered">Offered</span></div>
-              <div class="rcp rv" id="o2"><span>2 &nbsp;Fri 2:20 pm</span><span class="stx" data-init="Offered">Offered</span></div>
-              <div class="rcp rv" id="o3"><span>3 &nbsp;Mon 9:00 am</span><span class="stx" data-init="Offered">Offered</span></div>
+              <div class="rcp rv" id="o1"><span>1 &nbsp;Tue Jan 5, 9:30 am</span><span class="stx" data-init="Offered">Offered</span></div>
+              <div class="rcp rv" id="o2"><span>2 &nbsp;Wed Jan 6, 1:15 pm</span><span class="stx" data-init="Offered">Offered</span></div>
+              <div class="rcp rv" id="o3"><span>3 &nbsp;Fri Jan 8, 10:00 am</span><span class="stx" data-init="Offered">Offered</span></div>
             </div>
           </div>
         </div></section>
 
-        <section class="sc" id="s7"><div class="s7grid">
+        <section class="sc" id="s6"><div class="s7grid">
           <div class="s7L">
             <div class="s7x s7sc" id="s7sched"><div class="emr sched" id="sb"></div></div>
             <div class="s7x s7exc" id="s7exc">
-              <p class="s7lbl">For your staff: 1 exception</p>
+              <p class="s7lbl">For your staff: 2 exceptions</p>
               <div class="emr tk exc">
                 <div class="e-title">EMR<span class="r">Front desk</span></div>
                 <div class="tk-body">
                   <table class="tktbl"><thead><tr><th>Demographic Name</th><th class="hn">Creator</th><th>Status</th><th>Message</th></tr></thead>
-                  <tbody><tr><td>Okafor, Daniel</td><td class="hn">Aevon, Service</td><td>Active</td><td>Call to book: no text consent on file</td></tr></tbody></table>
+                  <tbody><tr><td>Okafor, Daniel</td><td class="hn">Aevon, Service</td><td>Active</td><td>Call to book: no text consent on file</td></tr><tr><td>Lee, Priya</td><td class="hn">Aevon, Service</td><td>Active</td><td>Unclear referral: please review</td></tr></tbody></table>
                 </div>
               </div>
             </div>
@@ -529,14 +535,14 @@ body.reduced { display: block; }
                 <div class="line rv" id="r1"><span class="ic"></span><span>Complete referral</span></div>
                 <div class="line rv" id="r2"><span class="ic"></span><span>Patient matched</span></div>
                 <div class="line rv" id="r3"><span class="ic"></span><span>Time picked</span></div>
-                <div class="line rv" id="r4"><span class="ic"></span><span><b>Booked:</b> Thu 10:40, Dr. Hale</span></div>
+                <div class="line rv" id="r4"><span class="ic"></span><span><b>Booked:</b> Wed 1:15 pm, Dr. Hale</span></div>
               </div>
             </div>
-            <div class="s7x s7phw" id="s7ph"><div class="phone s7ph"><div class="pscreen"><div class="sbar"><span>9:53</span><span class="ico"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a1d21"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1a1d21"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1a1d21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a1d21"/></svg><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a1d21"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#1a1d21"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1a1d21"/></svg></span></div><div class="phead"><span class="back"></span><span class="av">Y</span><div><b>Your Clinic</b><small>555-0142</small></div></div><div class="thread"><div class="stamp">Today 9:53 am</div><div class="b in">You&rsquo;re booked with Dr. Hale on Thursday at 10:40 am.</div></div></div></div></div>
+            <div class="s7x s7phw" id="s7ph"><div class="phone s7ph"><div class="pscreen"><div class="sbar"><span>9:53</span><span class="ico"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a1d21"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1a1d21"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1a1d21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a1d21"/></svg><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a1d21"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#1a1d21"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1a1d21"/></svg></span></div><div class="phead"><span class="back"></span><span class="av">R</span><div><b>Rosewood Clinic</b><small>555-0142</small></div></div><div class="thread"><div class="stamp">Today 9:53 am</div><div class="b in">You&rsquo;re booked with Dr. Hale on Wednesday, Jan 6 at 1:15 pm. Rosewood Clinic, 210 King St, 555-0142.</div></div></div></div></div>
           </div>
         </div></section>
 
-        <section class="sc" id="s8"><div class="end">
+        <section class="sc" id="s7"><div class="end">
           <p class="lbl acc a" style="--d:.1s">Aevon Health</p>
           <h2 class="a" style="--d:.3s">One referral, from fax to booked.</h2>
           <p class="sub a" style="--d:.7s">Routine referrals handled. Exceptions go to your staff.</p>
@@ -553,12 +559,12 @@ body.reduced { display: block; }
     <button class="cbtn" id="pp" type="button" aria-label="Pause the demo"><svg class="pp-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z"/></svg><svg class="pp-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l9 6-9 6z"/></svg><span id="pptext">Pause</span></button>
     <button class="cbtn" id="rp" type="button" aria-label="Replay the demo from the start"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5a5.5 5.5 0 1 0 5.2 3.7l-1.5.5A4 4 0 1 1 7 3v2.2l3.3-2.7L7 .5z"/></svg><span>Replay</span></button>
     <div class="bar" id="bar" role="progressbar" aria-label="Demo progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
-    <span class="time" id="time">0:00 / 0:46</span>
+    <span class="time" id="time">0:00 / 0:42</span>
   </div>
 </main>
 
 <section class="board" id="board" aria-label="From fax to booked, storyboard">
-  <h1>From fax to booked, in eight steps</h1>
+  <h1>From fax to booked, in seven steps</h1>
   <p>Animation is turned off on this device, so here are the key frames.</p>
   <ol id="boardlist"></ol>
 </section>
@@ -577,12 +583,12 @@ body.reduced { display: block; }
   /* ---------- the schedule day view (drawn per layout: two providers wide, Dr. Hale alone on narrow) ---------- */
   var narrow = false, W = 1280, H = 720, scale = 1;
   var SYM = { td: 't', hr: 'H', pk: 'P', ns: 'N', cx: 'C', bd: 'B' };
-  var HALE = [[540, 20, 'Bains, Harpreet', 'hr'], [570, 20, 'Moreau, Luc', 'td'], [600, 20, 'Nakamura, Ken', 'ns'], [660, 20, 'Whitfield, Grace', 'td']];
-  var QUINN = [[560, 20, 'Lindqvist, Mara', 'bd'], [600, 20, 'Castellanos, Ana', 'td']];
+  var HALE = [[750, 20, 'Bains, Harpreet', 'hr'], [770, 20, 'Moreau, Luc', 'td'], [820, 20, 'Nakamura, Ken', 'ns'], [850, 20, 'Whitfield, Grace', 'td']];
+  var QUINN = [[760, 20, 'Lindqvist, Mara', 'bd'], [800, 20, 'Castellanos, Ana', 'td']];
   function fmt(m) { var mm = m % 60; return (m < 600 ? '0' : '') + Math.floor(m / 60) + ':' + (mm < 10 ? '0' : '') + mm; }
   function sched() {
     var isB = true;
-    var T0 = 540, P = narrow ? 120 : 150, rows = P / 10, d = 0;
+    var T0 = 750, P = narrow ? 120 : 150, rows = P / 10, d = 0;
     function blk(a) {
       var s = a[0], dur = a[1], who = a[2], st = a[3], cls = a[4] || '';
       d += .1;
@@ -590,14 +596,14 @@ body.reduced { display: block; }
         '<span class="ic2">' + SYM[st] + '</span><span class="nm">' + who.toUpperCase() + '</span><span class="lks"><i>E</i><i>B</i><i>M</i><i>Rx</i></span></div>';
     }
     var hale = HALE.map(blk).join('');
-    hale += blk([640, 20, 'Tran, Olivia', 'td', 'n']);
+    hale += blk([795, 20, 'Park, Ken', 'td', 'n']);
     var quinn = QUINN.map(blk).join('');
     var axis = '';
     for (var i = 0; i < rows; i++) { var m = T0 + i * 10; axis += '<span class="' + (m % 60 === 0 ? 'h' : '') + '">' + fmt(m) + '</span>'; }
     var lane = function (x, c) { return '<div class="lane ' + (c || '') + '" style="--rows:' + rows + '">' + x + '</div>'; };
     return '<div class="e-title">EMR<span class="r">Front desk</span></div>' +
-      '<div class="e-link"><a class="l hv">Schedule</a><a>Caseload</a><a>Search</a><a>Report</a><a>Billing</a><a class="hn">Lab</a><a>Msg</a><a class="hn">Con</a><a class="hn">EDoc</a><a>Tickler</a><a>Administration</a></div>' +
-      '<div class="e-ivory"><i class="arw lf"></i><b>2026-11-19</b><i class="arw rt"></i><span class="lk"><u>T</u>oday</span><span class="lk">Mo<u>n</u>th</span><span class="sp">View all providers</span></div>' +
+      '<div class="e-link"><a class="l hv">Schedule</a><a class="hn">Caseload</a><a class="hn">Search</a><a class="hn">Report</a><a class="hn">Billing</a><a class="hn">Lab</a><a class="hn">Msg</a><a class="hn">Con</a><a class="hn">EDoc</a><a>Tickler</a><a class="hn">Administration</a></div>' +
+      '<div class="e-ivory"><i class="arw lf"></i><b>2027-01-06</b><i class="arw rt"></i><span class="lk"><u>T</u>oday</span><span class="lk">Mo<u>n</u>th</span><span class="sp">View all providers</span></div>' +
       '<div class="sgrid"><div class="colh"><span class="wb">W</span><span class="wb">S</span>Hale, Dr.</div>' + (narrow ? '' : '<div class="colh alt q-col"><span class="wb">W</span><span class="wb">S</span>Quinn, Dr.</div>') +
       '<div class="axis">' + axis + '</div>' + lane(hale) +
       (narrow ? '' : '<div class="axis q-col">' + axis + '</div>' + lane(quinn, 'q-col')) + '</div>' +
@@ -607,38 +613,33 @@ body.reduced { display: block; }
   /* the Inbox list: full on scene 2, two rows on scene 5 */
   function inbox(mini) {
     var rows = [
-      ['Consult report', 'Lindqvist, Mara', 'Fax', '2026-10-26'],
-      ['Lab result', 'Moreau, Luc', 'Lab feed', '2026-11-02'],
-      ['Referral', 'Bains, Harpreet', 'Fax', '2026-11-04'],
-      ['Referral', 'Nakamura, Ken', 'Fax', '2026-11-09'],
-      ['Form request', 'Whitfield, Grace', 'Fax', '2026-11-12']
+      ['Consult report', 'Lindqvist, Mara', 'Fax', '2026-12-01'],
+      ['Lab result', 'Moreau, Luc', 'Lab feed', '2026-12-08'],
+      ['Referral', 'Bains, Harpreet', 'Fax', '2026-12-10'],
+      ['Referral', 'Nakamura, Ken', 'Fax', '2026-12-15'],
+      ['Form request', 'Whitfield, Grace', 'Fax', '2026-12-18']
     ];
     function tr(r, cls, id) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + (id ? ' id="' + id + '"' : '') + '><td><span class="cb"></span></td><td class="ty">' + r[0] + '</td><td>' + r[1] + '</td><td class="hn">' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }
     var head = '<div class="e-title">EMR<span class="r">Front desk</span></div>' +
       '<div class="e-link"><a>Schedule</a><a class="hn">Caseload</a><a class="hn">Search</a><a class="hn">Report</a><a class="hn">Billing</a><a class="hn">Lab</a><a>Msg</a><a class="hn">Con</a><a class="hn">EDoc</a><a class="l hv">Inbox</a><a>Tickler</a><a class="hn">Administration</a></div>';
     var th = '<thead><tr><th></th><th>Type</th><th>Patient</th><th class="hn">From</th><th>Received</th></tr></thead>';
-    if (mini) {
-      return head + '<div class="i-main"><div class="i-list"><div class="i-h"><b>Inbox</b><span>Incoming Docs</span></div><table class="itbl">' + th + '<tbody>' +
-        tr(['Report', 'Tran, Olivia', 'Patient, by form', '2026-11-18'], 'nr', 'ndoc') + tr(['Referral', 'Tran, Olivia', 'Dr. Quinn’s office', '2026-11-18']) + '</tbody></table></div></div>';
-    }
     return head + '<div class="i-bar"><span><span class="sb">Reader View</span><span class="sb">Search</span><span class="sb">Load All</span></span><span class="i-lnks hn"><span>Forwarding Rules</span><span>Upload Document</span><span>Pending Docs</span><span class="hv">Incoming Docs</span></span></div>' +
       '<div class="i-main"><div class="i-cat"><b>All (<span id="icnt" data-init="5">5</span>)</b><div>Documents (<span id="idoc" data-init="4">4</span>)</div><div>HL7 (1)</div></div>' +
       '<div class="i-list"><div class="i-h"><b>Incoming Docs</b><span>sorted by type</span></div><table class="itbl">' + th + '<tbody>' +
-      tr(['Referral', 'Tran, Olivia', 'Dr. Quinn’s office', '2026-11-18'], 'nr', 'newrow') + rows.map(function (r) { return tr(r); }).join('') + '</tbody></table></div></div>';
+      tr(['Referral', 'Park, Ken', 'Dr. Patel’s office', '2026-12-29'], 'nr', 'newrow') + rows.map(function (r) { return tr(r); }).join('') + '</tbody></table></div></div>';
   }
-  function build() { q('#sb').innerHTML = sched(); q('#ia').innerHTML = inbox(false); q('#ib').innerHTML = inbox(true); }
+  function build() { q('#sb').innerHTML = sched(); q('#ia').innerHTML = inbox(false); }
 
   /* ---------- engine ---------- */
   var STATE = ['on', 'done', 'miss', 'press', 'pick', 'sel', 'bump'];
-  var ST = [0, 3.2, 9.2, 14.8, 20.6, 26.0, 31.4, 42.4], TOTAL = 46.4;
+  var ST = [0, 3.2, 9.2, 14.8, 19.6, 27.0, 38.0], TOTAL = 42.0;
   var CAP = [
     '',
     'The fax is sorted, by your EMR or by us. The work starts after that.',
     'It checks the referral against your own list.',
-    'The referring office gets an acknowledgement. The patient, if they have agreed to texts, gets a short form.',
-    'Missing details come back without a phone call.',
-    'A patient who has agreed to texts picks a time.',
-    'It books itself. Only the exceptions reach your staff.',
+    'The acknowledgement is flagged for your staff to send.',
+    'Three open times by text or email. It introduces your clinic, since it is the first time they hear from you.',
+    'They reply with a number. It books in your EMR, and they get a confirmation.',
     'One referral, from fax to booked.'
   ];
   var cues = [], silent = false, capTimer = null;
@@ -725,76 +726,56 @@ body.reduced { display: block; }
   sc(2, 3.7, function () { curTo('#newrow .ty', 800, .5, .5); });
   sc(2, 4.7, function () { click(); on('#newrow', 'sel'); });
   sc(2, 5.3, function () { camOut(700); });
-  /* scene 3: checked against the clinic's own list; the camera goes to the list, then to what is missing */
+  /* scene 3: checked against the clinic's own list */
   sc(3, 0, function () { go(3); });
   sc(3, .5, function () { cam('#s3 .win', 1.22, .5, .45); });
-  [[.9, 'c1'], [1.5, 'c2'], [2.1, 'c3'], [2.7, 'c4'], [3.3, 'c5']].forEach(function (x) {
+  [[.9, 'c1'], [1.5, 'c2'], [2.1, 'c3'], [2.7, 'c4'], [3.3, 'c5'], [3.9, 'c6']].forEach(function (x) {
     sc(3, x[0], function () { on('#' + x[1]); });
     sc(3, x[0] + .45, function () { on('#' + x[1], 'done'); });
   });
-  sc(3, 3.9, function () { on('#c6'); });
-  sc(3, 4.0, function () { cam('#c6', 1.5, .4, .5, 800); });
-  sc(3, 4.5, function () { on('#c6', 'miss'); });
-  sc(3, 5.1, function () { camOut(500); });
-  /* scene 4: close on the phone as the text arrives, then out to show both notices */
+  sc(3, 5.0, function () { camOut(500); });
+  /* scene 4: the acknowledgement is a flag on the front desk list */
   sc(4, 0, function () { go(4); });
-  sc(4, .3, function () { cam('#s4 .thread', 1.5, .5, .8); });
-  sc(4, .6, function () { on('#t4'); });
-  sc(4, 1.6, function () { off('#t4'); on('#m4'); });
-  sc(4, 2.6, function () { camOut(800); });
-  sc(4, 3.1, function () { on('#ack'); });
-  sc(4, 3.5, function () { on('#ptc'); });
-  /* scene 5: the missing items come back; the camera follows the activity, the inbox, then the checklist */
+  sc(4, .6, function () { cam('#s4 .emr', 1.1, .5, .5); });
+  sc(4, 1.6, function () { on('#akrow', 'sel'); });
+  sc(4, 4.0, function () { camOut(500); });
+  /* scene 5: the patient's first message, then a reply of 2 */
   sc(5, 0, function () { go(5); });
-  for (var k = 1; k <= 5; k++) { (function (id) { sc(5, 0, function () { on('#' + id); on('#' + id, 'done'); }); })('d' + k); }
-  sc(5, 0, function () { on('#d6'); on('#d6', 'miss'); });
-  sc(5, .4, function () { cam('#s5 .win', 1.2, .5, .3); });
-  sc(5, .8, function () { on('#f1'); });
-  sc(5, 1.3, function () { on('#f1', 'done'); });
-  sc(5, 1.7, function () { cam('#ib', 1.3, .5, .6); });
-  sc(5, 2.2, function () { on('#ndoc'); });
-  sc(5, 3.0, function () { cam('#s5 .win', 1.2, .5, .5); });
-  sc(5, 3.2, function () { on('#f2'); });
-  sc(5, 3.7, function () { on('#f2', 'done'); });
-  sc(5, 4.2, function () { off('#d6', 'miss'); txt('#d6t', 'Recent report attached'); on('#d6', 'done'); });
-  sc(5, 4.9, function () { camOut(500); });
-  /* scene 6: close on the phone while the patient replies, then out to the offered times */
+  sc(5, .2, function () { cam('#s5 .thread', 1.3, .5, .6); });
+  sc(5, .5, function () { on('#t6'); });
+  sc(5, 1.1, function () { off('#t6'); on('#m6'); });
+  sc(5, 2.0, function () { camOut(700); });
+  sc(5, 2.4, function () { on('#o1'); });
+  sc(5, 2.6, function () { on('#o2'); });
+  sc(5, 2.8, function () { on('#o3'); });
+  sc(5, 4.8, function () { on('#typ'); });
+  sc(5, 5.5, function () { off('#typ'); on('#y6'); });
+  sc(5, 5.8, function () { on('#dlv'); });
+  sc(5, 6.2, function () { on('#o2', 'pick'); txt('#o2 .stx', 'Picked'); });
+  /* scene 6: it books; the day sheet shows it, the patient is confirmed, staff see the exceptions */
   sc(6, 0, function () { go(6); });
-  sc(6, .2, function () { cam('#s6 .thread', 1.5, .5, .78); });
-  sc(6, .4, function () { on('#t6'); });
-  sc(6, 1.1, function () { off('#t6'); on('#m6'); });
-  sc(6, 1.9, function () { on('#typ'); });
-  sc(6, 2.6, function () { off('#typ'); on('#y6'); });
-  sc(6, 2.9, function () { on('#dlv'); });
-  sc(6, 3.1, function () { camOut(700); });
-  sc(6, 3.5, function () { on('#o1'); });
-  sc(6, 3.7, function () { on('#o2'); });
-  sc(6, 3.9, function () { on('#o3'); });
-  sc(6, 4.3, function () { on('#o1', 'pick'); txt('#o1 .stx', 'Picked'); });
-  /* scene 7: it books itself; the camera goes to the rule, then to the appointment as it lands */
-  sc(7, 0, function () { go(7); });
-  sc(7, .2, function () { if (!narrow) { on('#s7sched'); on('#sb .lane'); } });
-  sc(7, .4, function () { on('#s7rule'); });
-  sc(7, .7, function () { cam('#s7rule', 1.25, .5, .5); });
+  sc(6, .2, function () { if (!narrow) { on('#s7sched'); on('#sb .lane'); } });
+  sc(6, .4, function () { on('#s7rule'); });
+  sc(6, .7, function () { cam('#s7rule', 1.25, .5, .5); });
   [[1.0, 'r1'], [1.8, 'r2'], [2.6, 'r3']].forEach(function (x) {
-    sc(7, x[0], function () { on('#' + x[1]); });
-    sc(7, x[0] + .4, function () { on('#' + x[1], 'done'); });
+    sc(6, x[0], function () { on('#' + x[1]); });
+    sc(6, x[0] + .4, function () { on('#' + x[1], 'done'); });
   });
-  sc(7, 3.4, function () { on('#r4'); on('#r4', 'done'); });
-  sc(7, 3.9, function () { if (narrow) { off('#s7rule'); on('#s7sched'); on('#sb .lane'); } });
-  sc(7, 4.0, function () { if (!narrow) cam('#sb .ap.n', 1.45, .5, .5); });
-  sc(7, 4.9, function () { on('#sb .ap.n'); });
-  sc(7, 5.3, function () { apprStart(); });
-  sc(7, 5.4, function () { curTo('#sb .ap.n', 700, .3, .6); });
-  sc(7, 6.2, function () { click(); });
-  sc(7, 6.6, function () { off('#cur'); camOut(900); if (narrow) off('#s7sched'); on('#s7ph'); });
-  sc(7, 8.4, function () { if (narrow) off('#s7ph'); on('#s7exc'); });
-  sc(7, 8.7, function () { cam('#s7exc', 1.2, .5, .5); });
-  sc(7, 10.3, function () { camOut(600); });
-  /* scene 8: end card */
-  sc(8, 0, function () { go(8); });
-  sc(8, .2, function () { cam(null, 1.05, .5, .5, 3500); });
-  sc(8, 1.5, function () { ctaEl.classList.add('on'); });
+  sc(6, 3.4, function () { on('#r4'); on('#r4', 'done'); });
+  sc(6, 3.9, function () { if (narrow) { off('#s7rule'); on('#s7sched'); on('#sb .lane'); } });
+  sc(6, 4.0, function () { if (!narrow) cam('#sb .ap.n', 1.45, .5, .5); });
+  sc(6, 4.9, function () { on('#sb .ap.n'); });
+  sc(6, 5.3, function () { apprStart(); });
+  sc(6, 5.4, function () { curTo('#sb .ap.n', 700, .3, .6); });
+  sc(6, 6.2, function () { click(); });
+  sc(6, 6.6, function () { off('#cur'); camOut(900); if (narrow) off('#s7sched'); on('#s7ph'); });
+  sc(6, 8.4, function () { if (narrow) off('#s7ph'); on('#s7exc'); });
+  sc(6, 8.7, function () { cam('#s7exc', 1.2, .5, .5); });
+  sc(6, 10.3, function () { camOut(600); });
+  /* scene 7: end card */
+  sc(7, 0, function () { go(7); });
+  sc(7, .2, function () { cam(null, 1.05, .5, .5, 3500); });
+  sc(7, 1.5, function () { ctaEl.classList.add('on'); });
   cues.sort(function (a, b) { return a.t - b.t || a.i - b.i; });
 
   function reset() {
@@ -820,25 +801,37 @@ body.reduced { display: block; }
   }
 
   /* ---------- sizing ---------- */
-  function setMode(n, sw) {
+  function setMode(n, w, h) {
     var changed = n !== narrow || !q('#sb .sgrid');
     narrow = n;
     inner.classList.toggle('narrow', n);
-    if (n) { W = sw; H = Math.round(sw * 1.5); } else { W = 1280; H = 720; }
+    W = w; H = h;
     inner.style.width = W + 'px'; inner.style.height = H + 'px';
     if (changed) build();
     return changed;
   }
+  /* Fit: the stage is drawn on a logical canvas and scaled so that stage, caption and controls
+     always fit the visible viewport. Phones get a canvas as wide as the screen (scaled down only
+     when the screen is very short); wider screens get a 1280x720 canvas scaled to the free height. */
+  var MINH = 480, lastW = 0, lastH = 0;
   function layout() {
     if (document.body.classList.contains('reduced')) return;
     var avW = wrap.clientWidth, avH = embed ? 1e6 : wrap.clientHeight;
-    var isNarrow = avW < 640;
-    var sw = isNarrow ? Math.max(300, avW) : Math.max(300, Math.floor(Math.min(avW, avH * 16 / 9)));
-    var changed = setMode(isNarrow, sw);
-    scale = isNarrow ? 1 : sw / 1280;
+    if (avW < 40) return;
+    var isNarrow = avW < 640, w, h, sc;
+    if (isNarrow) {
+      sc = embed ? 1 : Math.min(1, avW / 300, avH / MINH);
+      w = Math.round(avW / sc);
+      h = embed ? Math.round(w * 1.5) : Math.round(Math.min(avH / sc, w * 1.6));
+    } else {
+      w = 1280; h = 720; sc = Math.max(.1, Math.min(avW / 1280, avH / 720));
+    }
+    var changed = setMode(isNarrow, w, h);
+    scale = sc;
     inner.style.transform = scale === 1 ? 'none' : 'scale(' + scale + ')';
-    stage.style.width = sw + 'px'; stage.style.height = Math.round(H * scale) + 'px';
-    if (changed && started) jumpTo(t);
+    stage.style.width = Math.floor(w * scale) + 'px'; stage.style.height = Math.floor(h * scale) + 'px';
+    var moved = w !== lastW || h !== lastH; lastW = w; lastH = h;
+    if ((changed || moved) && started) jumpTo(t);
   }
 
   /* ---------- player ---------- */
@@ -868,6 +861,7 @@ body.reduced { display: block; }
   pp.addEventListener('click', function () { userPaused = playing; setPlaying(!playing); });
   q('#rp').addEventListener('click', function () { userPaused = false; restart(); setPlaying(true); });
   window.addEventListener('resize', layout);
+  if (!embed && window.ResizeObserver) new ResizeObserver(layout).observe(wrap);
 
   /* the page tells the reel when it is on screen; played on its own, the reel plays at once */
   window.addEventListener('message', function (e) {
@@ -883,19 +877,18 @@ body.reduced { display: block; }
 
   /* ---------- reduced motion: static storyboard ---------- */
   function buildBoard() {
-    var KEY = [1.6, 4.0, 5.2, 3.6, 4.6, 4.4, 10.4, 3.0];
+    var KEY = [1.6, 4.0, 5.2, 3.4, 6.8, 10.4, 3.0];
     var DET = [
       'Title card: From fax to booked. The work after the fax is sorted.',
-      'An EMR inbox, Incoming Docs, listing documents already labelled by type: Consult report, Lab result, Referral, Referral and Form request, each with a received date, some days or weeks old. A new Referral for Tran, Olivia from Dr. Quinn\u2019s office arrives at the top.',
-      'A separate dark Aevon panel checks the referral against the clinic\u2019s own required list. Patient name, date of birth, health number, phone number and reason for referral present are ticked. One item is missing: Recent report attached. The clinic rule shown is: new referrals to Dr. Hale, New consult.',
-      'Two things go out at once. An acknowledgement to Dr. Quinn\u2019s office: Referral received. We will contact the patient to book. Still needed: the recent report. And, because her consent to text is on file with the clinic, a text to the patient: Hi Olivia, Your Clinic has received your referral. Please complete this short form before we book you, with a plain form button.',
-      'The short form shows Completed. A new document arrives in the EMR inbox and is attached to the same referral, and the Aevon checklist is fully ticked.',
-      'An Aevon chip reads Consent to text: on file. A phone shows the text: Dr. Hale has these times: Thu 10:40 am, Fri 2:20 pm, Mon 9:00 am. Reply 1, 2 or 3. The patient replies 1, and it is marked Delivered.',
-      'An Aevon panel shows: Clinic rule met: complete referral, patient matched, time picked. The appointment appears on the EMR schedule day view on its own, with no tickler to tick. The patient\u2019s phone shows the confirmation. A list headed For your staff: 1 exception shows one tickler from a different referral, Okafor, Daniel: Call to book: no text consent on file. Staff make the first call and record consent, and texting can follow.',
+      'An EMR inbox, Incoming Docs, listing documents already labelled by type: Consult report, Lab result, Referral, Referral and Form request, each with a received date. A new Referral for Park, Ken from Dr. Patel\u2019s office arrives at the top.',
+      'A separate dark Aevon panel checks the referral against the clinic\u2019s own required list. Patient name, date of birth, health number, phone number, reason for referral present and recent report attached are all ticked. The clinic rule shown is: new referrals to Dr. Hale, New consult.',
+      'The EMR front desk list, a tickler, shows one new line for Park, Ken: Acknowledgement to send, Dr. Patel\u2019s office. Aevon flags it, and staff send it.',
+      'A phone shows the first text from Rosewood Clinic: Hi Ken, this is the automated assistant at Rosewood Clinic. Dr. Patel referred you to Dr. Hale for a consultation. Reply 1 for Tue Jan 5 at 9:30am, 2 for Wed Jan 6 at 1:15pm, or 3 for Fri Jan 8 at 10:00am. Reply OTHER for different times, or STOP to opt out. Rosewood Clinic, 210 King St, 555-0142. The patient replies 2, and the second time is marked as picked.',
+      'The appointment appears on the EMR schedule day view on Wednesday at 1:15 pm with Dr. Hale. The patient\u2019s phone shows the confirmation text. A list headed For your staff: 2 exceptions shows Okafor, Daniel: Call to book, no text consent on file, and Lee, Priya: Unclear referral, please review.',
       'One referral, from fax to booked. Routine referrals handled, exceptions to your staff. Illustration with fictional names.'
     ];
     var ol = q('#boardlist'), frames = [];
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 7; i++) {
       jumpTo((ST[i] + KEY[i]) * 1000);
       var li = document.createElement('li');
       var h = document.createElement('h3');
@@ -905,7 +898,7 @@ body.reduced { display: block; }
       var cl = inner.cloneNode(true); cl.removeAttribute('id'); qa('[id]', cl).forEach(function (e) { e.removeAttribute('id'); });
       cl.classList.add('nt'); fr.appendChild(cl); li.appendChild(fr); frames.push([fr, cl]);
       var p = document.createElement('p'); p.textContent = DET[i]; li.appendChild(p);
-      if (i === 7) { var a = document.createElement('a'); a.className = 'cta'; a.href = 'https://calendar.app.google/7R7srDKzWrvmLQg37'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Book a 15-minute call'; li.appendChild(a); }
+      if (i === 6) { var a = document.createElement('a'); a.className = 'cta'; a.href = 'https://calendar.app.google/7R7srDKzWrvmLQg37'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Book a 15-minute call'; li.appendChild(a); }
       ol.appendChild(li);
     }
     function fit() {
@@ -924,7 +917,7 @@ body.reduced { display: block; }
     document.body.classList.add('reduced');
     var nar = window.innerWidth < 640;
     var bw = nar ? Math.max(300, window.innerWidth - 28) : 560;
-    setMode(nar, nar ? bw : 1280);
+    setMode(nar, nar ? bw : 1280, nar ? Math.round(bw * 1.5) : 720);
     scale = 1; inner.style.transform = 'none';
     stage.style.width = W + 'px'; stage.style.height = H + 'px'; stage.style.position = 'absolute'; stage.style.left = '-9999px';
     started = true;
