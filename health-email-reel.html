@@ -672,7 +672,7 @@ body.reduced { display: block; }
         </div></section>
 
         <section class="sc" id="s7"><div class="end">
-          <h2 class="a" style="--d:.2s">Emails read and sorted.<br />Staff stay in control.</h2>
+          <h2 class="a" style="--d:.2s">Emails read and sorted.<br />Your clinic chooses what sends on its own.</h2>
           <div class="rule a" style="--d:.5s"></div>
           <p class="sub a" style="--d:.7s">Administrative work only. Never clinical advice.</p>
         </div></section>
@@ -692,7 +692,7 @@ body.reduced { display: block; }
 </main>
 
 <section class="board" id="board" aria-label="Email communications, storyboard">
-  <h1>Emails read and sorted. Staff stay in control.</h1>
+  <h1>Emails read and sorted. Your clinic chooses what sends on its own.</h1>
   <p>Animation is turned off on this device, so here are the key frames.</p>
   <ol id="boardlist"></ol>
 </section>
@@ -744,12 +744,12 @@ body.reduced { display: block; }
   var ST = [0, 6.6, 15.8, 21.4, 27.0, 33.4, 40.0], TOTAL = 44.4;
   var CAP = [
     'Patient emails arrive. Aevon reads and sorts each one.',
-    'It matches the patient and plans the change. Staff approve.',
+    'It matches the patient and plans the change. Staff approve, or it runs on its own for the types your clinic chooses.',
     'Once approved, the day sheet in the EMR updates.',
-    'A reply draft confirms the new time. Staff send it.',
-    'A common question gets a draft from your approved answers.',
+    'A reply confirms the new time. It sends on its own, or waits as a draft for staff.',
+    'A common question gets a reply from your approved answers. Sent on its own, or held as a draft if your clinic prefers.',
     'A clinical question gets no advice. It goes to staff.',
-    'Emails read and sorted. Staff stay in control.'
+    'Emails read and sorted. Your clinic chooses what sends on its own.'
   ];
   var cues = [], silent = false, capTimer = null;
   function at(t, fn) { cues.push({ t: t * 1000, fn: fn, i: cues.length }); }
@@ -970,10 +970,10 @@ body.reduced { display: block; }
       'A clinic inbox with three new patient emails: Can I move my appointment Thursday to next week, Do you have parking, and My pain is worse, should I double my dose. Each is tagged: appointment change, common question, and for staff.',
       'Aevon matches Daniel Reyes by the email address on file and finds an open time. The plan reads Move Thu 10:00 to Tue 14:15, with an Approve button. Staff click Approve.',
       'The day sheet for Tuesday December 15. The appointment for Reyes, Daniel is now at 2:15 pm, and the Thursday 10:00 slot is released.',
-      'A reply draft to Daniel Reyes: Hi Daniel, your appointment on Thu Dec 10 at 10:00 am has moved to Tue Dec 15 at 2:15 pm with Dr. Hale at Rosewood Clinic. Staff click Send in the mail app.',
-      'A reply draft to Amara Osei, built from the clinic\u2019s approved answer about parking. Staff click Send in the mail app.',
+      'A reply draft to Daniel Reyes: Hi Daniel, your appointment on Thu Dec 10 at 10:00 am has moved to Tue Dec 15 at 2:15 pm with Dr. Hale at Rosewood Clinic. Depending on the clinic\u2019s setting, it sends on its own or waits as a draft for staff to send.',
+      'A reply draft to Amara Osei, built from the clinic\u2019s approved answer about parking. Depending on the clinic\u2019s setting, it sends on its own or waits as a draft for staff to send.',
       'The email says: My pain is worse, should I double my dose? No advice is given. The drafted reply uses fixed wording: A member of our team will contact you. The message is marked Sent to staff.',
-      'Emails read and sorted. Staff stay in control. Administrative work only. Never clinical advice.'
+      'Emails read and sorted. Your clinic chooses what sends on its own. Administrative work only. Never clinical advice.'
     ];
     var ol = q('#boardlist'), frames = [];
     for (var i = 0; i < 7; i++) {
