@@ -59,24 +59,32 @@ Yes. You can export who is current as a CSV, filtered by site, by ticket or by s
 
 ## Aevon Health
 
-Assign the follow-up. It gets booked. Aevon Health is administrative
-automation for medical clinics in BC and Ontario that connects to the clinic's EMR
-through its official API (OSCAR, with Accuro and TELUS CHR on request). A doctor
-assigns a follow-up task to Aevon in place of the front desk. Aevon reads the
-doctor's own wording, such as RTC 6/52 or f/u 2 wks, and texts the patient three
-open times from the doctor's schedule, never on a holiday or a day the clinic is
-closed. The patient picks one, or asks for other times, such as mornings only. The
-visit is booked in the EMR, the patient gets a confirmation and the task is closed
-with a note. If the patient does not reply, they get two reminders and then the task
-returns to the front desk. A task marked urgent, a patient with no consent on file,
-and any message about results, symptoms or medication go to the front desk. It uses
-text and email only and does not make voice calls. It never decides anything
-clinical and never books anything urgent.
+Front desk work, done start to finish. Aevon Health is administrative automation
+for medical clinics in BC and Ontario that connects to the clinic's EMR through its
+official API (OSCAR, with Accuro and TELUS CHR on request). It has three main offers.
 
-It also books new referrals: it acknowledges the referring office, asks for what is
-missing, offers times by text to patients who have agreed to texts and books the one
-they pick. And it fills cancelled appointments from the clinic's own waitlist.
-Clinics start with 30 days at no charge, with free onboarding.
+1. Automated booking by text and email. Patients book, reschedule and cancel by
+replying to a text or email. A doctor's follow-up request (a task or tickler) or a
+recall becomes a booked visit: Aevon reads the doctor's own wording, such as RTC 6/52
+or f/u 2 wks, and offers the patient open times. The booking goes straight into the
+EMR schedule. Anything unusual goes to the front desk. If the patient does not reply,
+they get two reminders and then the task returns to the front desk.
+
+2. Automated referral processing, start to finish. The referral fax is filed to the
+right chart, the patient gets open times by text or email, picks one, and the
+appointment is booked. It is the full process including the booking, not only sorting
+the fax. Anything missing or unusual goes to staff.
+
+3. Automated email communications. Patient emails to the clinic inbox are read and
+sorted. Appointment requests (book, reschedule, cancel) are handled. Common questions
+get a drafted reply from the clinic's approved answers. Everything else is summarised
+for staff. Staff stay in control through drafts and approvals.
+
+Also, cancellation backfill fills cancelled appointments from the clinic's own
+waitlist. A task marked urgent, a patient with no consent on file, and any message
+about results, symptoms or medication go to the front desk. It uses text and email
+only and does not make voice calls. It handles administrative work only and never
+gives clinical advice. Clinics start with 30 days at no charge, with free onboarding.
 
 ### Aevon Health questions, answered in full
 
@@ -131,10 +139,10 @@ Your clinic disables the one EMR account we use, and our access ends.
 - [ADP certification tracking](https://aevon.ca/adp-certification-tracking.html): Cadre keeps its staff list in sync with ADP and adds certification tracking on top. The ADP sync is in pilot and has not been tested against a live ADP account.
 - [Construction training matrix builder](https://aevon.ca/construction-training-matrix.html): free in-browser builder; add workers and tickets, colour-coded expiry dates, CSV export and print, no signup
 - [Live demo](https://cadre-demo.web.app/dashboard): the real product with a sample company loaded, no signup
-- [Aevon Health](https://aevon.ca/health.html): admin automation for medical clinics in BC and Ontario that connects to the clinic's EMR through its official API (OSCAR, with Accuro and TELUS CHR on request). A doctor assigns a follow-up task to Aevon in place of the front desk. Aevon texts the patient three open times, books the one they pick, confirms it and closes the task with a note. No reply, no consent on file, or anything clinical or urgent goes back to the front desk. Text and email only, no voice calls. Also books new referrals and fills cancelled appointments from the clinic's own waitlist. Clinics start with 30 days at no charge, with free onboarding.
+- [Aevon Health](https://aevon.ca/health.html): administrative automation for medical clinics in BC and Ontario that connects to the clinic's EMR through its official API (OSCAR, with Accuro and TELUS CHR on request). Three main offers. 1) Automated booking by text and email: patients book, reschedule and cancel by replying to a text or email, a doctor's follow-up request or a recall becomes a booked visit, it goes straight into the EMR schedule, and anything unusual goes to the front desk. 2) Automated referral processing, start to finish: the referral fax is filed to the right chart, the patient gets open times by text or email, picks one, and it is booked. 3) Automated email communications: patient emails to the clinic inbox are read and sorted, appointment requests are handled, common questions get a drafted reply from the clinic's approved answers, and everything else is summarised for staff, with staff in control. Also cancellation backfill from the clinic's own waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice. Clinics start with 30 days at no charge, with free onboarding.
 - [How to book follow-up appointments from an OSCAR tickler](https://aevon.ca/oscar-emr-book-follow-up-from-tickler.html): what a tickler holds, and five ways to turn one into a booked visit: by phone, from a recall list, with a booking link, with reminders, or by a text conversation that books.
-- [How to fill a cancelled appointment in OSCAR EMR](https://aevon.ca/oscar-emr-fill-cancelled-appointments.html): step by step using OSCAR's Waiting List and make appt, the limits of the manual way, and the cancellation backfill Aevon Health is building
-- [How to track referrals with no response in OSCAR EMR](https://aevon.ca/oscar-emr-referral-follow-up.html): using OSCAR's Consultations screen, what each status means, when rows turn red, how to create a follow-up tickler, and the referral chase list Aevon Health is building
+- [How to fill a cancelled appointment in OSCAR EMR](https://aevon.ca/oscar-emr-fill-cancelled-appointments.html): step by step using OSCAR's Waiting List and make appt, the limits of the manual way, and the cancellation backfill from Aevon Health
+- [How to track referrals with no response in OSCAR EMR](https://aevon.ca/oscar-emr-referral-follow-up.html): using OSCAR's Consultations screen, what each status means, when rows turn red, how to create a follow-up tickler, and the referral chase list from Aevon Health
 - [Privacy](https://aevon.ca/privacy.html)
 
 ## Contact

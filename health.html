@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Follow-up Booking for Clinics, by Text | Aevon Health</title>
-  <meta name="description" content="Doctors assign follow-ups to Aevon in the EMR. Patients pick a time by text or email. The visit is booked. Your front desk handles the exceptions." />
+  <title>Automated Booking, Referrals and Email for Clinics | Aevon Health</title>
+  <meta name="description" content="Aevon Health for medical clinics: booking by text and email, referral processing from fax to booked visit, and clinic inbox email sorted with drafted replies. Administrative work only." />
   <link rel="canonical" href="https://aevon.ca/health.html" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0C0E0D" />
@@ -12,14 +12,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aevon.ca/health.html" />
   <meta property="og:site_name" content="Aevon" />
-  <meta property="og:title" content="Follow-up Booking for Clinics, by Text | Aevon Health" />
-  <meta property="og:description" content="Doctors assign follow-ups to Aevon in the EMR. Patients pick a time by text or email. The visit is booked. Your front desk handles the exceptions." />
+  <meta property="og:title" content="Automated Booking, Referrals and Email for Clinics | Aevon Health" />
+  <meta property="og:description" content="Aevon Health for medical clinics: booking by text and email, referral processing from fax to booked visit, and clinic inbox email sorted with drafted replies. Administrative work only." />
   <meta property="og:locale" content="en_CA" />
   <meta property="og:image" content="https://aevon.ca/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Aevon. Software for the companies the big platforms skip." />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Automated Booking, Referrals and Email for Clinics | Aevon Health" />
+  <meta name="twitter:description" content="Aevon Health for medical clinics: booking by text and email, referral processing from fax to booked visit, and clinic inbox email sorted with drafted replies. Administrative work only." />
 
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -220,6 +222,36 @@
     .close p { margin: 16px auto 0; color: var(--ink-2); max-width: 52ch; }
     .close .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
 
+
+    /* ---- three offers: tabs ---- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .tabs [role=tab] { font: 600 15px/1.2 var(--f-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 12px 20px; min-height: 44px; cursor: pointer; transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
+    .tabs [role=tab]:hover { color: var(--ink); border-color: var(--ink-3); }
+    .tabs [role=tab][aria-selected=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .tabs [role=tab]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    [role=tabpanel]:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+    [role=tabpanel] > .feature { border-top: 0; margin-top: 8px; }
+    .feature .lead { margin-top: 0; font-size: 19px; color: var(--ink); max-width: 40ch; }
+    .osteps { list-style: none; counter-reset: st; display: grid; gap: 10px; margin-top: 18px; max-width: 52ch; }
+    .osteps li { counter-increment: st; position: relative; padding-left: 38px; color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+    .osteps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    .olinks { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; max-width: none !important; }
+    .olinks a { display: inline-flex; align-items: center; min-height: 44px; }
+    .art { align-self: center; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    .sv { display: block; width: 100%; height: auto; }
+    .sv .l { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sv .l.f { fill: var(--raised); }
+    .sv .l.a { stroke: var(--accent); }
+    .sv .fa { fill: var(--accent); stroke: none; }
+    .sv .ld { fill: none; stroke: var(--on-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .sv .t { font: 600 13px var(--f-body); fill: var(--ink-2); }
+    .sv .t2 { font: 500 12.5px var(--f-body); fill: var(--ink-3); }
+    .sv .td { font: 700 13px var(--f-body); fill: var(--on-accent); }
+    .offer-faq { margin-top: 8px; max-width: 760px; }
+    .offer-faq details { border-top: 1px solid var(--line); }
+    .feature.also { margin-top: 24px; }
+    .feature.also .lbl { display: block; }
+    @media (max-width: 640px) { .tabs [role=tab] { flex: 1 1 100%; text-align: left; } .art { padding: 10px; } .feature .lead { font-size: 18px; } }
     @media (max-width: 980px) {
       .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; padding: 44px 0; }
       .feature.flip > :first-child { order: 0; }
@@ -252,7 +284,7 @@
   "@type": "Service",
   "name": "Aevon Health",
   "serviceType": "Administrative automation for medical clinics",
-  "description": "Automation that connects to a medical clinic's EMR through its official API. A doctor assigns a follow-up task to Aevon in place of the front desk. Aevon texts the patient three open times, books the one they pick, confirms it and closes the task with a note. No reply, or anything clinical, goes back to the front desk. Also referral intake and cancellation backfill. Text and email only. Administrative tasks only.",
+  "description": "Administrative automation for medical clinics that connects to the clinic\'s EMR through its official API. Three main offers: automated booking by text and email (patients book, reschedule and cancel by replying, and a doctor\'s follow-up request becomes a booked visit); automated referral processing from fax to booked visit; and automated email communications (clinic inbox emails are read and sorted, appointment requests handled, common questions answered with drafted replies from the clinic\'s approved answers, everything else summarised for staff). Also cancellation backfill from the clinic waitlist. Text and email only, no voice calls. Administrative work only, no clinical advice.",
   "url": "https://aevon.ca/health.html",
   "areaServed": [
     {
@@ -282,6 +314,22 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do patients book, reschedule or cancel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Patients reply to a text or email from your clinic to book, reschedule or cancel. The change goes straight into the EMR schedule. Anything unusual goes to your front desk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it do with our clinic inbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aevon reads patient emails sent to your clinic inbox and sorts them. Appointment requests to book, reschedule or cancel are handled. Common questions get a drafted reply built from answers your clinic has approved. Everything else is summarised for your staff. Staff review and approve drafts. It handles administrative work only and gives no clinical advice."
+      }
+    },
     {
       "@type": "Question",
       "name": "How does a doctor assign a follow-up?",
@@ -343,7 +391,7 @@
       "name": "How does a new referral get booked?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If the patient has agreed to texts with your clinic, they are offered times your clinic allows, by text. If there is no consent to text on file, your staff get a task to make the first call instead. When a patient picks a time, a referral that meets all your clinic's rules is booked and the confirmation and welcome email go out. If anything is missing or unusual, it goes to your staff."
+        "text": "The referral fax is filed to the right chart. The patient is offered open times by text or email and picks one, and the appointment is booked. A referral that meets all your clinic's rules is booked and the confirmation and welcome email go out. If anything is missing or unusual, it goes to your staff. If there is no consent to text or email on file, your staff get a task to make the first call instead."
       }
     },
     {
@@ -365,7 +413,7 @@
   ]
 }
   </script>
-<noscript><style>.reelplayer { display: none; }</style></noscript>
+<noscript><style>.reelplayer { display: none; } [role=tabpanel][hidden] { display: block; } .tabs { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -388,9 +436,9 @@
 <header class="hero">
   <div class="hero-bg" style="--hero-image:url(img/hero.jpg)" role="presentation"></div>
   <div class="wrap">
-    <h1>Assign the follow‑up. It gets booked.</h1>
+    <h1>Front desk work, done start to finish.</h1>
     <p class="sub">
-      Your doctors assign follow-ups to Aevon in the EMR. Patients pick a time by text or email. Your front desk handles only the exceptions.
+      Aevon Health books appointments by text and email, processes referrals from fax to booked visit, and sorts your clinic inbox. Your front desk handles only the exceptions.
     </p>
     <div class="cta">
       <a class="btn btn-primary" href="https://calendar.app.google/7R7srDKzWrvmLQg37" target="_blank" rel="noopener">Book a 15-minute call</a>
@@ -446,6 +494,7 @@
             <li>End card: Assign the follow-up. It gets booked. Your front desk handles only the exceptions.</li>
           </ol>
         </div>
+    <figcaption>Example: one follow-up, from the doctor's task to a booked visit.</figcaption>
   </figure>
 </header>
 
@@ -459,98 +508,94 @@
   </div>
 </div>
 
-<section id="problem" class="tight">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Where the front desk loses time</h2>
-    </div>
-    <div class="grid3">
-      <div>
-        <h3>Follow-ups to book</h3>
-        <p>Every follow-up a doctor asks for becomes a call someone at the front desk has to make.</p>
-      </div>
-      <div>
-        <h3>Phone tag</h3>
-        <p>The patient misses the call, calls back during lunch, and the task stays open.</p>
-      </div>
-      <div>
-        <h3>Referrals and cancellations</h3>
-        <p>New referrals wait to be booked, and a cancelled slot often goes unused.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="what" class="bt">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Services</h2>
+      <h2>Three jobs, done start to finish</h2>
+      <p class="lede">Choose one to see how it works.</p>
     </div>
-
-    <div class="feature">
-      <div>
-        <h3>Follow-up booking: assigned in the EMR, booked by text</h3>
-        <p>A doctor assigns the follow-up to Aevon in place of the front desk. The patient picks a time by text or email and the appointment is booked in the EMR.</p>
-        <p style="font-size:15px"><a href="oscar-emr-book-follow-up-from-tickler.html">How to book a follow-up from an OSCAR tickler today</a></p>
-        <ul class="price-list">
-          <li>Reads the doctor's own wording, such as RTC 6/52 or f/u 2 wks</li>
-          <li>Offers three open times from the doctor's schedule, never on a holiday or a day the clinic is closed</li>
-          <li>Offers new times when the patient asks, such as mornings only</li>
-          <li>Books the visit, confirms it and closes the task with a note</li>
-          <li>Sends two reminders, then returns the task to your front desk</li>
-          <li>Never decides anything clinical and never books anything urgent</li>
-        </ul>
-        <p style="font-size:15.5px"><a href="health-demo.html">Try the demo</a></p>
-      </div>
-      <figure class="ill">
-        <div class="shot glow" role="img" aria-label="One follow-up, start to booked. The task for Nair, Priya, assigned by Dr. Hale, is read as six weeks and fifteen minutes. Three open times go to the patient by text. The patient replies 2. The schedule is checked again and the visit is booked. The confirmation is sent and the task is closed with a note.">
-          <div class="shot-bar"><i></i><i></i><i></i><span>Follow-up</span></div>
-          <div class="slot-head"><div><b>Follow-up for Nair, Priya</b><small>Assigned by Dr. Hale</small></div><span class="tag">Booked</span></div>
-          <ol class="trail">
-            <li class="ok">Task read: 6 weeks, 15 minutes</li>
-            <li class="ok">Three open times sent by text<small>No health details in the message</small></li>
-            <li class="ok">Patient replied 2</li>
-            <li class="ok">Schedule checked again, then booked</li>
-            <li class="ok">Confirmation sent</li>
-            <li class="ok">Task closed with a note</li>
-          </ol>
+    <div class="tabs" role="tablist" aria-label="Aevon Health offers">
+      <button type="button" role="tab" id="tab-booking" aria-controls="panel-booking" aria-selected="true">Booking by text and email</button>
+      <button type="button" role="tab" id="tab-referrals" aria-controls="panel-referrals" aria-selected="false" tabindex="-1">Referrals, start to finish</button>
+      <button type="button" role="tab" id="tab-email" aria-controls="panel-email" aria-selected="false" tabindex="-1">Email communications</button>
+    </div>
+      <div role="tabpanel" id="panel-booking" aria-labelledby="tab-booking" tabindex="0">
+        <div class="feature">
+          <div>
+            <p class="lead">Patients book, reschedule and cancel by replying to a text or email.</p>
+            <h3>Automated booking by text and email</h3>
+            <ol class="osteps">
+              <li>A patient replies to a text or email to book, reschedule or cancel. A doctor's follow-up request (a task or tickler) or a recall starts the same conversation.</li>
+              <li>The patient is offered open times and picks one.</li>
+              <li>The change goes straight into the EMR schedule.</li>
+              <li>Anything unusual goes to your front desk.</li>
+            </ol>
+            <ul class="price-list">
+              <li>Reads the doctor's own wording, such as RTC 6/52 or f/u 2 wks</li>
+              <li>Never decides anything clinical and never books anything urgent</li>
+              <li>Sends two reminders, then returns the task to your front desk</li>
+            </ul>
+<p class="olinks"><a href="health-demo.html">Try the demo</a> <a href="#reel">Watch the demo at the top of the page</a> <a href="oscar-emr-book-follow-up-from-tickler.html">How to book a follow-up from an OSCAR tickler today</a></p>
+          </div>
+          <figure class="ill art"><svg class="sv" viewBox="0 0 360 230" role="img" aria-label="Booking by text and email. A phone shows a text with three time options, numbered 1, 2 and 3, and the patient's reply, 2. An envelope above the arrow shows that email works the same way. The arrow leads to a calendar where one slot is filled and checked." xmlns="http://www.w3.org/2000/svg"><rect class="l" x="20" y="16" width="112" height="200" rx="18"/><path class="l" d="M52 34h48"/><rect class="l f" x="34" y="56" width="84" height="24" rx="12"/><text class="t" x="76" y="73" text-anchor="middle">1</text><rect class="l f a" x="34" y="88" width="84" height="24" rx="12"/><text class="t" x="76" y="105" text-anchor="middle">2</text><rect class="l f" x="34" y="120" width="84" height="24" rx="12"/><text class="t" x="76" y="137" text-anchor="middle">3</text><rect class="fa" x="82" y="166" width="36" height="24" rx="12"/><text class="td" x="100" y="183" text-anchor="middle">2</text><rect class="l" x="146" y="62" width="36" height="26" rx="4"/><path class="l" d="M146 66l18 14 18 -14"/><path class="l a" d="M148 118 H196 m-7 -6 l7 6 l-7 6"/><rect class="l" x="206" y="36" width="134" height="158" rx="12"/><path class="l" d="M206 66H340M236 28v14M310 28v14"/><rect class="l f" x="218" y="80" width="22" height="22" rx="5"/><rect class="l f" x="248" y="80" width="22" height="22" rx="5"/><rect class="l f" x="278" y="80" width="22" height="22" rx="5"/><rect class="l f" x="308" y="80" width="22" height="22" rx="5"/><rect class="l f" x="218" y="114" width="22" height="22" rx="5"/><rect class="l f" x="278" y="114" width="22" height="22" rx="5"/><rect class="l f" x="308" y="114" width="22" height="22" rx="5"/><rect class="l f" x="218" y="148" width="22" height="22" rx="5"/><rect class="l f" x="248" y="148" width="22" height="22" rx="5"/><rect class="l f" x="278" y="148" width="22" height="22" rx="5"/><rect class="l f" x="308" y="148" width="22" height="22" rx="5"/><rect class="fa" x="248" y="114" width="22" height="22" rx="5"/><path class="ld" d="M253 125l4 4 8 -9"/></svg></figure>
         </div>
-      </figure>
-    </div>
-
-    <p class="reel-back"><a href="#reel">Watch the demo at the top of the page</a></p>
-
-    <div class="feature flip">
-      <div>
-        <h3>Referral intake: from fax to booked</h3>
-        <p>A new referral goes from a sorted fax to a booked appointment. Exceptions go to your staff.</p>
-        <ul class="price-list">
-          <li>Acknowledges the referring office and asks for what is missing</li>
-          <li>Offers times by text to patients who have agreed to texts, and books the one they pick</li>
-          <li>Gives your staff a task to call when there is no text consent on file</li>
-          <li>Sends the confirmation and welcome email</li>
-          <li>Staff can confirm each booking first, if your clinic wants that</li>
-        </ul>
-        <p class="reel-back"><a href="health-reel.html" target="_blank" rel="noopener">Watch the referral video</a></p>
-      </div>
-      <figure class="ill">
-        <div class="shot glow" role="img" aria-label="One referral, start to booked. The referral for Tran, Olivia is checked against the clinic's list. An acknowledgement goes to the referring office and a short form to the patient. The missing details come back. The patient, who has agreed to texts, picks Thursday at 10:40 by text. The clinic rule is met, the appointment is booked into the schedule, and the confirmation and welcome email are sent.">
-          <div class="shot-bar"><i></i><i></i><i></i><span>Referral</span></div>
-          <div class="slot-head"><div><b>Referral for Tran, Olivia</b><small>From Dr. Quinn's office</small></div><span class="tag">Booked</span></div>
-          <ol class="trail">
-            <li class="ok">Checked against your required list<small>One item missing</small></li>
-            <li class="ok">Acknowledgement to the referring office, short form to the patient</li>
-            <li class="ok">Missing details came back</li>
-            <li class="ok">Patient, with consent to text on file, picked Thursday 10:40</li>
-            <li class="ok">Clinic rule met, booked into the schedule</li>
-            <li class="ok">Confirmation and welcome email sent</li>
-          </ol>
+        <div class="offer-faq">
+        <details><summary>How do patients book, reschedule or cancel?</summary><p>Patients reply to a text or email from your clinic to book, reschedule or cancel. The change goes straight into the EMR schedule. Anything unusual goes to your front desk.</p></details>
         </div>
-      </figure>
-    </div>
+      </div>
+      <div role="tabpanel" id="panel-referrals" aria-labelledby="tab-referrals" tabindex="0" hidden>
+        <div class="feature">
+          <div>
+            <p class="lead">The full process, including the booking, not only sorting the fax.</p>
+            <h3>Automated referral processing, start to finish</h3>
+            <ol class="osteps">
+              <li>The referral fax arrives and is filed to the right chart.</li>
+              <li>The patient gets open times by text or email.</li>
+              <li>The patient picks one, and the appointment is booked.</li>
+              <li>Anything missing or unusual goes to your staff.</li>
+            </ol>
+            <ul class="price-list">
+              <li>Acknowledges the referring office and asks for what is missing</li>
+              <li>Gives your staff a task to call when there is no consent to text or email on file</li>
+              <li>Sends the confirmation and welcome email</li>
+              <li>Staff can confirm each booking first, if your clinic wants that</li>
+            </ul>
+<p class="olinks"><a href="health-reel.html" target="_blank" rel="noopener">Watch the referral video</a></p>
+          </div>
+          <figure class="ill art"><svg class="sv" viewBox="0 0 360 230" role="img" aria-label="Referral processing from fax to booked visit. A fax page goes to the patient's chart folder. The patient is sent open times by text or email. The patient picks one and it becomes a booked slot on the calendar." xmlns="http://www.w3.org/2000/svg"><path class="l f" d="M18 70h38l12 12v62H18z"/><path class="l" d="M56 70v12h12M27 98h32M27 110h32M27 122h22"/><path class="l a" d="M76 110 H100 m-7 -6 l7 6 l-7 6"/><path class="l f" d="M104 84h24l8 10h28v54h-60z"/><circle class="l a" cx="134" cy="112" r="8"/><path class="l a" d="M120 134c2-8 24-8 28 0"/><path class="l a" d="M172 110 H196 m-7 -6 l7 6 l-7 6"/><rect class="l f" x="200" y="74" width="62" height="66" rx="12"/><path class="l" d="M212 94h38M212 106h38M212 118h24"/><path class="l f" d="M214 140l-4 12 14 -12"/><path class="l a" d="M272 110 H296 m-7 -6 l7 6 l-7 6"/><rect class="l" x="300" y="76" width="48" height="62" rx="8"/><path class="l" d="M300 94h48"/><rect class="fa" x="310" y="104" width="14" height="14" rx="3"/><path class="ld" d="M313 111l3 3 5 -6"/><text class="t" x="43" y="176" text-anchor="middle">Fax</text><text class="t" x="134" y="176" text-anchor="middle">Chart</text><text class="t" x="231" y="176" text-anchor="middle">Open times</text><text class="t" x="324" y="176" text-anchor="middle">Booked</text><text class="t2" x="180" y="214" text-anchor="middle">Text or email, patient picks</text></svg></figure>
+        </div>
+        <div class="offer-faq">
+        <details><summary>How does a new referral get booked?</summary><p>The referral fax is filed to the right chart. The patient is offered open times by text or email and picks one, and the appointment is booked. A referral that meets all your clinic's rules is booked and the confirmation and welcome email go out. If anything is missing or unusual, it goes to your staff. If there is no consent to text or email on file, your staff get a task to make the first call instead.</p></details>
+        </div>
+      </div>
+      <div role="tabpanel" id="panel-email" aria-labelledby="tab-email" tabindex="0" hidden>
+        <div class="feature">
+          <div>
+            <p class="lead">Patient emails to your clinic inbox are read, sorted and answered or summarised, with staff in control.</p>
+            <h3>Automated email communications</h3>
+            <ol class="osteps">
+              <li>Patient emails to the clinic inbox are read and sorted.</li>
+              <li>Appointment requests (book, reschedule or cancel) are handled.</li>
+              <li>Common questions get a drafted reply from your clinic's approved answers.</li>
+              <li>Everything else is summarised for staff.</li>
+            </ol>
+            <ul class="price-list">
+              <li>Staff stay in control: they review drafts and approve them</li>
+              <li>Administrative work only, never clinical advice</li>
+              <li>Text and email only, never voice calls</li>
+            </ul>
 
-    <div class="feature">
+          </div>
+          <figure class="ill art"><svg class="sv" viewBox="0 0 360 230" role="img" aria-label="Email communications. An envelope from the clinic inbox is read and sorted into three places: an appointment request that is handled on the calendar, a drafted reply to a common question that staff approve, and a short summary for staff of everything else." xmlns="http://www.w3.org/2000/svg"><rect class="l f" x="16" y="88" width="76" height="56" rx="8"/><path class="l" d="M16 96l38 28 38 -28"/><path class="l a" d="M98 116C122 116 124 44 142 44M98 116H142M98 116C122 116 124 188 142 188"/><rect class="l f" x="146" y="18" width="198" height="52" rx="10"/><rect class="l" x="160" y="32" width="24" height="24" rx="5"/><path class="l" d="M160 40h24"/><rect class="fa" x="166" y="46" width="6" height="6" rx="1"/><text class="t" x="196" y="49">Appointment handled</text><rect class="l f" x="146" y="90" width="198" height="52" rx="10"/><path class="l" d="M162 106h22M162 114h22M162 122h14"/><text class="t" x="196" y="121">Drafted reply</text><circle class="fa" cx="326" cy="116" r="9"/><path class="ld" d="M321 116l3 3 6 -7"/><rect class="l f" x="146" y="162" width="198" height="52" rx="10"/><path class="l" d="M162 178h22M162 188h22M162 198h14"/><text class="t" x="196" y="193">Summary for staff</text></svg></figure>
+        </div>
+        <div class="offer-faq">
+        <details><summary>What does it do with our clinic inbox?</summary><p>Aevon reads patient emails sent to your clinic inbox and sorts them. Appointment requests to book, reschedule or cancel are handled. Common questions get a drafted reply built from answers your clinic has approved. Everything else is summarised for your staff. Staff review and approve drafts. It handles administrative work only and gives no clinical advice.</p></details>
+        </div>
+      </div>
+
+    <div class="feature also">
       <div>
+        <p class="lbl">Also</p>
         <h3>Cancellation backfill: fill cancelled appointments from your waitlist</h3>
         <p>When a slot opens, patients on your own waitlist who have agreed to texts get a text. The first to reply yes is booked.</p>
         <p style="font-size:15px"><a href="oscar-emr-fill-cancelled-appointments.html">How to fill a cancelled appointment in OSCAR today</a></p>
@@ -590,11 +635,34 @@
       </figure>
     </div>
 
+
     <p class="after-custom">Custom administrative automation is available on request: <a href="mailto:hello@aevon.ca">hello@aevon.ca</a>.</p>
 
     <div class="band">
       <p>Discuss any of these for your clinic.</p>
       <a class="btn btn-primary" href="https://calendar.app.google/7R7srDKzWrvmLQg37" target="_blank" rel="noopener">Book a 15-minute call</a>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where the front desk loses time</h2>
+    </div>
+    <div class="grid3">
+      <div>
+        <h3>Booking, one call at a time</h3>
+        <p>Every follow-up, recall, reschedule and cancellation becomes a call or a message someone at the front desk has to handle.</p>
+      </div>
+      <div>
+        <h3>Phone tag</h3>
+        <p>The patient misses the call, calls back during lunch, and the task stays open.</p>
+      </div>
+      <div>
+        <h3>Faxes, inbox and open slots</h3>
+        <p>Referral faxes wait to be filed and booked, the clinic inbox needs sorting, and a cancelled slot often goes unused.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -661,10 +729,6 @@
         <p>No. It works alongside your EMR and does not replace it. If you use an online booking tool, that keeps working the way it does now.</p>
       </details>
       <details>
-        <summary>How does a new referral get booked?</summary>
-        <p>If the patient has agreed to texts with your clinic, they are offered times your clinic allows, by text. If there is no consent to text on file, your staff get a task to make the first call instead. When a patient picks a time, a referral that meets all your clinic's rules is booked and the confirmation and welcome email go out. If anything is missing or unusual, it goes to your staff.</p>
-      </details>
-      <details>
         <summary>What does it cost?</summary>
         <p>Pricing is per physician per month, plus a one-time setup fee. Clinics start with 30 days at no charge, with free onboarding.</p>
       </details>
@@ -729,8 +793,9 @@
       <fieldset style="border:0;padding:0;margin:16px 0 0">
         <legend class="lbl" style="margin-bottom:9px">What are you interested in? <span class="opt">(optional, pick any)</span></legend>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <label class="chk"><input type="checkbox" name="c-interest" value="Follow-up booking"><span>Follow-up booking</span></label>
-          <label class="chk"><input type="checkbox" name="c-interest" value="Referral intake"><span>Referral intake</span></label>
+          <label class="chk"><input type="checkbox" name="c-interest" value="Booking by text and email"><span>Booking by text and email</span></label>
+          <label class="chk"><input type="checkbox" name="c-interest" value="Referral processing"><span>Referral processing</span></label>
+          <label class="chk"><input type="checkbox" name="c-interest" value="Email communications"><span>Email communications</span></label>
           <label class="chk"><input type="checkbox" name="c-interest" value="Cancellation backfill"><span>Cancellation backfill</span></label>
           <label class="chk"><input type="checkbox" name="c-interest" value="Something else" id="c-interest-else"><span>Something else</span></label>
         </div>
@@ -820,6 +885,47 @@
       send();
     }
   });
+})();
+</script>
+
+<script>
+(function () {
+  var tabs = Array.from(document.querySelectorAll('.tabs [role=tab]'));
+  if (!tabs.length) return;
+  var keys = { booking: 0, referrals: 1, email: 2 };
+  function key(t) { return t.id.replace('tab-', ''); }
+  function select(i, focus, setHash) {
+    tabs.forEach(function (t, n) {
+      var on = n === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+    if (setHash && history.replaceState) history.replaceState(null, '', '#' + key(tabs[i]));
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, false, true); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i + tabs.length - 1) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      select(n, true, true);
+    });
+  });
+  function fromHash(scroll) {
+    var h = location.hash.replace('#', '');
+    if (typeof keys[h] === 'number') {
+      select(keys[h], false, false);
+      if (scroll) document.getElementById('what').scrollIntoView();
+    }
+  }
+  fromHash(true);
+  window.addEventListener('hashchange', function () { fromHash(true); });
 })();
 </script>
 
