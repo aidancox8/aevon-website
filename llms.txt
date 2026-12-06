@@ -22,6 +22,7 @@ Full version with the complete text of the Aevon Health home page and the Cadre 
 - [How to book follow-up appointments from an OSCAR tickler](https://aevon.ca/oscar-emr-book-follow-up-from-tickler.html): what a tickler holds, and five ways to turn one into a booked visit: by phone, from a recall list, with a booking link, with reminders, or by a text conversation that books.
 - [How to fill a cancelled appointment in OSCAR EMR](https://aevon.ca/oscar-emr-fill-cancelled-appointments.html): step by step using OSCAR's Waiting List and make appt, the limits of the manual way, and the cancellation backfill from Aevon Health
 - [How to track referrals with no response in OSCAR EMR](https://aevon.ca/oscar-emr-referral-follow-up.html): using OSCAR's Consultations screen, what each status means, when rows turn red, how to create a follow-up tickler, and the referral chase list from Aevon Health
+- [How clinics can answer patient appointment emails faster](https://aevon.ca/clinic-answer-patient-appointment-emails-faster.html): a front desk routine (fixed inbox checks, sorting by request, replies that offer real times, saved replies), what Ontario and BC bodies say about consent and keeping health details out of email, and what Aevon Health does with clinic inbox email.
 - [Privacy](https://aevon.ca/privacy.html)
 
 ## Contact
