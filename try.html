@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>See what happens when a patient replies | Aevon Health</title>
+  <meta name="description" content="Eight scripted examples of how Aevon Health handles real patient replies, from a booked follow-up to a clinical message. Fictional names, nothing live." />
+  <link rel="canonical" href="https://aevon.ca/try.html" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0C0E0D" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aevon.ca/try.html" />
+  <meta property="og:site_name" content="Aevon" />
+  <meta property="og:title" content="See what happens when a patient replies | Aevon Health" />
+  <meta property="og:description" content="Eight scripted examples of how Aevon Health handles real patient replies. Fictional names, nothing live." />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:image" content="https://aevon.ca/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css?v=3" />
+  <style>
+    /* Page-local pieces. The frame, colours and type come from site.css. */
+    .lbl { font-family: var(--f-body); font-size: 13.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+    nav { position: static; border-bottom: 1px solid var(--line); }
+    .wide { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+    .thead { padding: 52px 0 12px; }
+    .thead h1 { font-size: clamp(32px, 4.4vw, 50px); margin-top: 12px; }
+    .thead p.lede { margin-top: 16px; color: var(--ink-2); max-width: 66ch; font-size: 18px; }
+    .banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 22px; padding: 13px 16px; border: 1px solid var(--accent); border-radius: var(--radius-lg); background: rgba(157,191,161,.08); font-size: 15.5px; color: var(--ink); }
+    .banner b { color: var(--accent); font-weight: 600; }
+    .tag { display: inline-block; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+
+    /* ---- the eight cards ---- */
+    .scs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+    .sc { text-align: left; display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 16px 16px 14px; border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+    .sc:hover { border-color: var(--ink-2); }
+    .sc[aria-pressed="true"] { border-color: var(--accent); background: var(--raised); box-shadow: inset 0 0 0 1px var(--accent); }
+    .sc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sc .n { font-family: var(--f-mono); font-size: 11.5px; color: var(--accent); }
+    .sc .t { font-family: var(--f-display); font-weight: 600; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em; }
+    .sc .d { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+
+    /* ---- the player ---- */
+    .player { margin-top: 26px; padding: 22px 22px 24px; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); scroll-margin-top: 12px; }
+    .p-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 18px; }
+    .p-head h2 { font-size: clamp(22px, 2.6vw, 28px); }
+    .p-head p { margin-top: 6px; color: var(--ink-2); font-size: 15.5px; max-width: 62ch; }
+    .vars { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .vars:empty { display: none; }
+    .var { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--raised); color: var(--ink); font: 600 14.5px/1 var(--f-body); cursor: pointer; }
+    .var:hover { border-color: var(--ink-2); }
+    .var[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+    .var:focus-visible, .ctl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ctls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 16px; }
+    .ctl { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); font: 600 14.5px/1 var(--f-body); cursor: pointer; }
+    .ctl.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .ctl:hover { border-color: var(--ink-2); }
+    .ctl.main:hover { background: var(--ink); border-color: var(--ink); }
+    .status { font-size: 14.5px; color: var(--ink-3); min-height: 1.5em; }
+
+    .panes { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 22px; align-items: start; }
+    .pane > h3 { font-size: 16px; margin-bottom: 4px; }
+    .pane > .who { font-size: 14px; color: var(--ink-3); margin-bottom: 12px; }
+    .stage { min-height: 120px; }
+
+    /* the patient's side */
+    .phone { width: 100%; max-width: 310px; padding: 8px; border-radius: 34px; background: #20252b; border: 2px solid #3a424b; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .phone .scr { background: #0f1211; border-radius: 26px; min-height: 360px; padding: 14px 10px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .phone .top { text-align: center; font-size: 12.5px; color: var(--ink-3); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .bub { max-width: 88%; padding: 8px 11px; border-radius: 15px; font-size: 13.5px; line-height: 1.42; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .bub.clinic { align-self: flex-start; background: #2a302d; color: var(--ink); border-bottom-left-radius: 4px; }
+    .bub.patient { align-self: flex-end; background: var(--accent); color: var(--on-accent); font-weight: 600; border-bottom-right-radius: 4px; }
+    .mail, .fax { border: 1px solid var(--line-2); border-radius: var(--radius); background: #f4f2ec; color: #15120B; font-size: 13.5px; line-height: 1.45; }
+    .mail + .mail, .mail + .fax { margin-top: 10px; }
+    .mail .mh, .fax .mh { padding: 7px 11px; background: #e6e2d8; border-bottom: 1px solid #cfcabd; font-weight: 700; font-size: 12.5px; }
+    .mail .mb, .fax .mb { padding: 10px 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .mail.draft { border-color: var(--accent); }
+
+    /* what Aevon does */
+    .steps2 { list-style: none; display: grid; gap: 8px; }
+    .steps2 li { padding: 10px 12px 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--surface); font-size: 15px; color: var(--ink); line-height: 1.45; }
+    .steps2 li.stop { border-left-color: #d9a441; }
+    .steps2 li small { display: block; margin-top: 3px; color: var(--ink-3); font-size: 13.5px; }
+
+    /* the clinic side */
+    .cards { display: grid; gap: 10px; }
+    .cc { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); padding: 11px 13px; font-size: 14.5px; line-height: 1.45; }
+    .cc .k { font-family: var(--f-body); font-size: 12.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 4px; }
+    .cc.queue { border-left: 3px solid #d9a441; }
+    .cc.queue .w { font-weight: 600; }
+    .cc.queue .q { margin-top: 4px; font-style: italic; color: var(--ink-2); }
+    .cc.dash .v { font-family: var(--f-display); font-size: 22px; font-weight: 600; }
+    .cc.sheet table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .cc.sheet td { padding: 5px 6px; border-top: 1px solid var(--line); }
+    .cc.sheet td.tm { width: 62px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cc.sheet tr.new td { background: rgba(157,191,161,.22); font-weight: 600; }
+    .cc.sheet tr.gone td { text-decoration: line-through; color: #c98f86; background: rgba(227,150,138,.10); }
+    .cc.sheet tr.dim td { color: var(--ink-3); }
+    .cc.draft .dtx { margin-top: 4px; padding: 8px 10px; border: 1px dashed var(--line-2); border-radius: var(--radius); white-space: pre-wrap; color: var(--ink-2); overflow-wrap: anywhere; }
+
+    .in { animation: rise .45s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+
+    .text-version { margin-top: 22px; }
+    .text-version ol { padding: 0 0 20px 22px; color: var(--ink-2); font-size: 15.5px; display: grid; gap: 8px; max-width: 78ch; }
+    .text-version li b { color: var(--ink); font-weight: 600; }
+
+    .after { margin-top: 36px; padding: 26px 22px; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); }
+    .after h2 { font-size: clamp(22px, 2.6vw, 28px); }
+    .after p { margin-top: 10px; color: var(--ink-2); max-width: 66ch; }
+    .after .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .after .fine { font-size: 14.5px; color: var(--ink-3); }
+    .wrapbottom { padding-bottom: 64px; }
+
+    @media (max-width: 1100px) {
+      .scs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panes { grid-template-columns: minmax(0, 1fr); }
+      .phone { margin: 0 auto; }
+      .pane.phonepane > h3, .pane.phonepane > .who { text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .wide { padding: 0 18px; }
+      .scs { grid-template-columns: minmax(0, 1fr); }
+      .sc { min-height: 0; }
+      .player { padding: 16px 14px 18px; }
+      .thead { padding-top: 36px; }
+      .ctl, .var { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <div class="wrap wide">
+    <a class="brand" href="/"><img src="logo.svg" alt="" />Aevon</a>
+    <div class="navr">
+      <a href="/">Aevon Health</a>
+      <a class="btn btn-primary btn-sm" href="https://calendar.app.google/7R7srDKzWrvmLQg37" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wide">
+    <header class="thead">
+      <span class="lbl accent">Scripted examples</span>
+      <h1>See what happens when a patient replies</h1>
+      <p class="lede">Eight short examples of the replies a clinic really gets. Pick one and watch the patient's message, what Aevon does with it, and what the clinic side shows.</p>
+      <p class="banner" role="note"><span class="tag">Scripted example with fictional names</span> <span>Everything here is pre-written. There is nothing to type, no live system behind it, and nothing you do on this page is sent anywhere.</span></p>
+    </header>
+
+    <div class="scs" id="cards" role="group" aria-label="Examples"></div>
+
+    <section class="player" id="player" aria-labelledby="p-title" tabindex="-1">
+      <div class="p-head">
+        <div>
+          <h2 id="p-title"></h2>
+          <p id="p-shows"></p>
+        </div>
+        <span class="tag">Scripted example with fictional names</span>
+      </div>
+      <div class="vars" id="vars" role="group" aria-label="Versions of this example"></div>
+      <div class="ctls">
+        <button type="button" class="ctl main" id="replay">Replay</button>
+        <button type="button" class="ctl" id="skip">Show all steps</button>
+        <span class="status" id="status" aria-live="polite"></span>
+      </div>
+      <div class="panes">
+        <div class="pane phonepane">
+          <h3 id="h-left">The patient</h3>
+          <p class="who" id="who-left"></p>
+          <div class="stage" id="s-left"></div>
+        </div>
+        <div class="pane">
+          <h3>What Aevon does</h3>
+          <p class="who">In order, as it happens</p>
+          <ol class="steps2 stage" id="s-does"></ol>
+        </div>
+        <div class="pane">
+          <h3>The clinic side</h3>
+          <p class="who">What the front desk and the doctor see</p>
+          <div class="cards stage" id="s-clinic"></div>
+        </div>
+      </div>
+      <details class="text-version">
+        <summary>Read this example as text</summary>
+        <ol id="textlist"></ol>
+      </details>
+    </section>
+
+    <section class="after">
+      <h2>Want to see it with your own EMR?</h2>
+      <p>These are scripted so every visitor sees the same thing. On a 15-minute call we can walk through the live product with the same kinds of replies, and talk about how it would connect to your EMR.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://calendar.app.google/7R7srDKzWrvmLQg37" target="_blank" rel="noopener">Book a 15-minute call</a>
+        <a class="btn btn-ghost" href="/#privacy">How patient data is handled</a>
+      </div>
+      <p class="fine">Aevon never gives medical advice. Anything about health goes to a person at the clinic.</p>
+    </section>
+    <div class="wrapbottom"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 Aevon · Canada</div>
+    <div style="display:flex;gap:6px 22px;flex-wrap:wrap">
+      <a href="/">Aevon Health</a>
+      <a href="mailto:hello@aevon.ca">hello@aevon.ca</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* The player. Every example below is written out by hand: this page has no text fields, makes no requests and runs
+   no application code. The script only reveals the pre-written steps one at a time. With reduced motion, or when
+   "Show all steps" is pressed, every step is shown at once. */
+(function () {
+  'use strict';
+  var CLINIC = 'Rosewood Family Clinic';
+
+  /* An event is { p: pane, ... }.
+     p 'left'   : a bubble { from: 'clinic' | 'patient', text }, a mail { mail: { head, text, draft } } or a fax { fax: { head, text } }
+     p 'does'   : { text, note?, stop? }
+     p 'clinic' : { kind: 'emr' | 'sheet' | 'queue' | 'dash' | 'draft' | 'note', ... } */
+  var S = [
+    { id: 'booked', title: 'A follow-up, booked with one digit',
+      shows: 'The doctor asks for a follow-up. Aevon finds three real open times and texts them. The patient answers "2".',
+      left: 'The patient’s phone', who: 'Priya Nair, fictional',
+      variants: [{ id: 'v', label: '', ev: [
+        { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale creates a task for Priya Nair: "Follow-up in 6 weeks, 15 min". It is assigned to Aevon.' },
+        { p: 'does', text: 'Picks up the task and checks that Priya agreed to be texted.' },
+        { p: 'does', text: 'Finds three open times in Dr. Hale’s real schedule.' },
+        { p: 'left', from: 'clinic', text: 'Hi Priya, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:00pm, or 3 for Wed Jan 20 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'patient', text: '2' },
+        { p: 'does', text: 'Reads "2" as option 2: Tue Jan 19 at 1:00pm.' },
+        { p: 'does', text: 'Checks the time is still free, then books it in the EMR.' },
+        { p: 'does', text: 'Closes the doctor’s task with a note and texts the confirmation.' },
+        { p: 'left', from: 'clinic', text: 'Hi Priya, you are booked for a follow-up visit with Dr. Hale at ' + CLINIC + ' on Tue Jan 19 at 1:00pm. Reply to this message if you need to change it and the clinic will call you.' },
+        { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Tue Jan 19', rows: [['12:45', 'Another patient', 'dim'], ['1:00pm', 'Priya Nair, follow-up (booked by Aevon)', 'new'], ['1:15pm', 'Open', 'dim']] },
+        { p: 'clinic', kind: 'dash', k: 'Dashboard', v: '1', text: 'follow-up booked with no staff touch' }
+      ] }] },
+
+    { id: 'shorthand', title: 'Shorthand and constraints',
+      shows: 'People do not type "option 2". Aevon reads a day and a time, or what suits them, and stays inside the rules.',
+      left: 'The patient’s phone', who: 'Marcus Bell and Helen Park, fictional',
+      variants: [
+        { id: 'a', label: '"thurs 230"', ev: [
+          { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Marcus Bell is with Aevon.' },
+          { p: 'does', text: 'Finds three open times and texts them.' },
+          { p: 'left', from: 'clinic', text: 'Hi Marcus, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Tue Jan 19 at 9:15am, 2 for Wed Jan 20 at 1:00pm, or 3 for Thu Jan 21 at 2:30pm. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'patient', text: 'thurs 230' },
+          { p: 'does', text: 'Reads "thurs 230" as Thursday at 2:30pm. That matches exactly one offered time: option 3.', note: 'If a reply matched no offered time, or more than one, Aevon would not guess. It would ask again or pass it to a person.' },
+          { p: 'does', text: 'Checks the time is still free, books it and closes the task.' },
+          { p: 'left', from: 'clinic', text: 'Hi Marcus, you are booked for a follow-up visit with Dr. Hale at ' + CLINIC + ' on Thu Jan 21 at 2:30pm. Reply to this message if you need to change it and the clinic will call you.' },
+          { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Thu Jan 21', rows: [['2:15pm', 'Open', 'dim'], ['2:30pm', 'Marcus Bell, follow-up (booked by Aevon)', 'new'], ['2:45pm', 'Open', 'dim']] }
+        ] },
+        { id: 'b', label: '"mornings next week"', ev: [
+          { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s task for Helen Park: "Follow-up in 2 weeks, 15 min". It is with Aevon.' },
+          { p: 'does', text: 'Finds three open times and texts them.' },
+          { p: 'left', from: 'clinic', text: 'Hi Helen, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Dec 21 at 9:15am, 2 for Tue Dec 22 at 1:00pm, or 3 for Wed Dec 23 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'patient', text: 'mornings next week' },
+          { p: 'does', text: 'Reads this as a request for other times: mornings only, the week of Dec 14.' },
+          { p: 'does', text: 'Looks at the real schedule again, with the same rules, and offers only new times.' },
+          { p: 'left', from: 'clinic', text: 'Here are three different times with Dr. Hale. Reply 1 for Wed Dec 16 at 9:00am, 2 for Thu Dec 17 at 9:00am, or 3 for Fri Dec 18 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'patient', text: '2' },
+          { p: 'does', text: 'Books Thu Dec 17 at 9:00am and texts the confirmation.' },
+          { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Thu Dec 17', rows: [['8:45am', 'Open', 'dim'], ['9:00am', 'Helen Park, follow-up (booked by Aevon)', 'new'], ['9:15am', 'Open', 'dim']] }
+        ] }
+      ] },
+
+    { id: 'multi', title: 'Two requests in one reply',
+      shows: 'A pick and a question together. The clear part is done. The part that is not Aevon’s to answer goes to a person.',
+      left: 'The patient’s phone', who: 'Sam Ellery, fictional',
+      variants: [{ id: 'v', label: '', ev: [
+        { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Sam Ellery is with Aevon.' },
+        { p: 'does', text: 'Finds three open times and texts them.' },
+        { p: 'left', from: 'clinic', text: 'Hi Sam, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:00pm, or 3 for Wed Jan 20 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'patient', text: '2 works, and is there parking?' },
+        { p: 'does', text: 'Reads two requests: a choice of option 2, and a question about parking.' },
+        { p: 'does', text: 'The choice is clear, so it books Tue Jan 19 at 1:00pm.' },
+        { p: 'does', text: 'Does not answer the question by text. It passes it to the front desk.', stop: true },
+        { p: 'left', from: 'clinic', text: 'Hi Sam, you are booked for a follow-up visit with Dr. Hale at ' + CLINIC + ' on Tue Jan 19 at 1:00pm. Reply to this message if you need to change it and the clinic will call you. We’ve passed your other question to the clinic team.' },
+        { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Tue Jan 19', rows: [['12:45', 'Another patient', 'dim'], ['1:00pm', 'Sam Ellery, follow-up (booked by Aevon)', 'new']] },
+        { p: 'clinic', kind: 'queue', k: 'Needs you', who: 'Sam Ellery: booked, and also asked for something else', why: 'Aevon booked the time they chose and passed the extra question to you.', quote: 'is there parking?' }
+      ] }] },
+
+    { id: 'clinical', title: 'A clinical message',
+      shows: 'Anything about health goes to a person. Nothing is booked, and Aevon gives no advice.',
+      left: 'The patient’s phone', who: 'Noor Haddad, fictional',
+      variants: [{ id: 'v', label: '', ev: [
+        { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Noor Haddad is with Aevon.' },
+        { p: 'does', text: 'Finds three open times and texts them.' },
+        { p: 'left', from: 'clinic', text: 'Hi Noor, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:00pm, or 3 for Wed Jan 20 at 9:15am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'patient', text: 'my chest hurts' },
+        { p: 'does', text: 'Sees that this is not a booking answer. It is about health, so Aevon does not try to answer it.', stop: true },
+        { p: 'does', text: 'Books nothing. Gives no advice. Hands the task to the front desk with the patient’s own words.', stop: true },
+        { p: 'left', from: 'clinic', text: 'Thanks. We have passed your message to the team at ' + CLINIC + ' and someone will call you, or you can call us at 416-555-0100.' },
+        { p: 'clinic', kind: 'queue', k: 'Needs you', who: 'Noor Haddad: Aevon could not finish this follow-up', why: 'The patient’s message needs a person.', quote: 'my chest hurts' },
+        { p: 'clinic', kind: 'note', k: 'Day sheet', text: 'No appointment was booked.' }
+      ] }] },
+
+    { id: 'optout', title: 'Opt-out ("stop")',
+      shows: 'STOP is honoured straight away and recorded. The patient is not messaged again.',
+      left: 'The patient’s phone', who: 'Leo Marsh, fictional',
+      variants: [{ id: 'v', label: '', ev: [
+        { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Leo Marsh is with Aevon.' },
+        { p: 'does', text: 'Finds three open times and texts them.' },
+        { p: 'left', from: 'clinic', text: 'Hi Leo, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:15pm, or 3 for Wed Jan 20 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'patient', text: 'stop' },
+        { p: 'does', text: 'Reads "stop" as a request for no more messages.' },
+        { p: 'does', text: 'Removes consent for texts and email on the spot.' },
+        { p: 'does', text: 'Hands the task to the front desk, so a person knows.', stop: true },
+        { p: 'left', from: 'clinic', text: 'You are opted out and will get no more messages from ' + CLINIC + '. If you need us, please call 416-555-0100.' },
+        { p: 'clinic', kind: 'queue', k: 'Needs you', who: 'Leo Marsh: Aevon could not finish this follow-up', why: 'The patient opted out of messages.', quote: '' },
+        { p: 'clinic', kind: 'dash', k: 'Dashboard', v: '1', text: 'opted out, counted on its own line' }
+      ] }] },
+
+    { id: 'change', title: 'Cancel or move by reply',
+      shows: 'A patient who already has an appointment texts to change it. Aevon follows the clinic’s notice rules.',
+      left: 'The patient’s phone', who: 'Anika Rao, fictional',
+      variants: [
+        { id: 'a', label: 'Cancel', ev: [
+          { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Mon Dec 14', rows: [['9:00am', 'Anika Rao, follow-up', 'dim'], ['9:15am', 'Open', 'dim']] },
+          { p: 'left', from: 'patient', text: 'Hi, I need to cancel my appointment' },
+          { p: 'does', text: 'Reads this as a request to cancel an appointment, and finds the one upcoming appointment in the EMR.' },
+          { p: 'does', text: 'Checks that it is outside the clinic’s minimum notice and that Anika agreed to be texted.' },
+          { p: 'does', text: 'Cancels it in the EMR.' },
+          { p: 'left', from: 'clinic', text: 'Your appointment with Dr. Hale at ' + CLINIC + ' on Mon Dec 14 at 9:00am is cancelled. To book a new time, please call us at 416-555-0100.' },
+          { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Mon Dec 14', rows: [['9:00am', 'Anika Rao, follow-up (cancelled)', 'gone'], ['9:15am', 'Open', 'dim']] },
+          { p: 'clinic', kind: 'dash', k: 'Dashboard', v: '1', text: 'cancel or move handled by reply, no staff touch' }
+        ] },
+        { id: 'b', label: 'Move', ev: [
+          { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Mon Dec 14', rows: [['9:00am', 'Anika Rao, follow-up', 'dim'], ['9:15am', 'Open', 'dim']] },
+          { p: 'left', from: 'patient', text: 'Can I move my appointment to a different day?' },
+          { p: 'does', text: 'Reads this as a request to move an appointment, and finds it in the EMR.' },
+          { p: 'does', text: 'Finds three open times with the same doctor. Nothing changes until the patient picks.' },
+          { p: 'left', from: 'clinic', text: 'Hi Anika, this is the automated assistant at ' + CLINIC + '. To move your appointment on Mon Dec 14 9am with Dr. Hale: Reply 1 for Mon Dec 14 at 9:15am, 2 for Tue Dec 15 at 1:15pm, or 3 for Wed Dec 16 at 9:00am. Reply OTHER for different times, or STOP to opt out. Nothing changes until you pick.' },
+          { p: 'left', from: 'patient', text: '2' },
+          { p: 'does', text: 'Books the new time first, then cancels the old one, so the patient is never left without an appointment.' },
+          { p: 'left', from: 'clinic', text: 'Your appointment is moved to Tue Dec 15 at 1:15pm with Dr. Hale at ' + CLINIC + '. Your earlier time on Mon Dec 14 at 9:00am is cancelled.' },
+          { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Mon Dec 14 and Tue Dec 15', rows: [['Mon 9:00am', 'Anika Rao, follow-up (cancelled)', 'gone'], ['Tue 1:15pm', 'Anika Rao, follow-up (booked by Aevon)', 'new']] }
+        ] }
+      ] },
+
+    { id: 'fax', title: 'A referral fax',
+      shows: 'A fax lands in the EMR’s incoming documents. Aevon reads it, then files it, or sends it to a person.',
+      left: 'The fax', who: 'Fictional referrals',
+      variants: [
+        { id: 'a', label: 'Clean referral', ev: [
+          { p: 'left', fax: { head: 'Fax received, 1 page', text: 'REFERRAL FOR CONSULTATION\nPatient: Fernhill, Priya\nDate of birth: 1984-06-02\nReferring provider: Dr. Imogen Larkspur\nReason for referral: Consultation regarding recurrent joint swelling.' } },
+          { p: 'does', text: 'Reads the fax: a name, a date of birth, a referring doctor and a reason.' },
+          { p: 'does', text: 'Finds exactly one chart that matches, and the date of birth agrees.' },
+          { p: 'does', text: 'Files the fax to that chart and creates a task with a reference code only. No patient details go in the task.' },
+          { p: 'does', text: 'Checks that Priya agreed to be texted, finds three consult times and texts them.' },
+          { p: 'left', from: 'clinic', text: 'Hi Priya, this is the automated assistant at ' + CLINIC + '. Dr. Larkspur referred you to Dr. Hale for a consultation. Reply 1 for Mon Dec 14 at 9:00am, 2 for Tue Dec 15 at 3:30pm, or 3 for Wed Dec 16 at 10:30am. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'patient', text: '2' },
+          { p: 'does', text: 'Books the consult for Tue Dec 15 at 3:30pm.' },
+          { p: 'does', text: 'Leaves the acknowledgement to the referring office for the front desk. Aevon never sends it.', stop: true },
+          { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Tue Dec 15', rows: [['3:15pm', 'Another patient', 'dim'], ['3:30pm', 'Priya Fernhill, referral consult (booked by Aevon)', 'new']] },
+          { p: 'clinic', kind: 'dash', k: 'Dashboard', v: '1', text: 'referral booked with no staff touch' }
+        ] },
+        { id: 'b', label: 'Urgent referral', ev: [
+          { p: 'left', fax: { head: 'Fax received, 1 page', text: 'REFERRAL FOR CONSULTATION\nPriority: URGENT\nPatient: Wrenfield, Tomas\nDate of birth: 1971-11-23\nReferring provider: Dr. Imogen Larkspur\nReason for referral: Consultation regarding recurrent joint swelling.' } },
+          { p: 'does', text: 'Reads the fax and sees urgency wording.' },
+          { p: 'does', text: 'Never decides how urgent anything is. Any urgency wording means a person decides.', stop: true },
+          { p: 'does', text: 'Files the fax to the matching chart and creates a task for the front desk. The patient is not texted.', stop: true },
+          { p: 'clinic', kind: 'queue', k: 'Needs you', who: 'Tomas Wrenfield: referral fax needs a person', why: 'The referral has urgency wording. A person decides what to do.', quote: '' }
+        ] },
+        { id: 'c', label: 'Not a referral', ev: [
+          { p: 'left', fax: { head: 'Fax received, 1 page', text: 'Greenleaf Office Supplies\nSpring catalogue and order form\nOrder forms and delivery times for printer paper and toner.' } },
+          { p: 'does', text: 'Reads the fax. It has no patient, no referring doctor and no reason for a referral.' },
+          { p: 'does', text: 'Files nothing to any chart. Books nothing. Sends no text.', stop: true },
+          { p: 'does', text: 'Creates a task for the front desk so a person looks at it.', stop: true },
+          { p: 'clinic', kind: 'queue', k: 'Needs you', who: 'Fax needs a person', why: 'No usable date of birth or health number, no referring provider and no reason were found on the page.', quote: '' }
+        ] }
+      ] },
+
+    { id: 'email', title: 'The clinic email inbox',
+      shows: 'Aevon reads the clinic inbox and prepares replies. A person sends them, and approves any change to the schedule.',
+      left: 'The patient’s email', who: 'Casey Wren and Devon Pike, fictional',
+      variants: [
+        { id: 'a', label: 'A common question', ev: [
+          { p: 'left', mail: { head: 'To the clinic: Quick question', text: 'Hi, what are your opening hours on Fridays? Thanks, Casey' } },
+          { p: 'does', text: 'Matches Casey’s email to one patient chart and to an answer the clinic wrote and approved.' },
+          { p: 'does', text: 'Saves that answer, word for word, as a draft reply. It does not compose anything new.' },
+          { p: 'does', text: 'Files the email under "drafted". A person reads the draft and sends it.', stop: true },
+          { p: 'clinic', kind: 'draft', k: 'Draft reply, waiting for a person to send', text: 'Hi Casey,\n\nWe are open Monday to Friday, 9:00am to 5:00pm. We are closed on statutory holidays.\n\nKind regards,\n' + CLINIC },
+          { p: 'clinic', kind: 'dash', k: 'Dashboard', v: '1', text: 'email read and drafted' }
+        ] },
+        { id: 'b', label: 'Appointment change plan', ev: [
+          { p: 'left', mail: { head: 'To the clinic: My appointment', text: 'Hello, I need to cancel my appointment please. Thank you, Devon' } },
+          { p: 'does', text: 'Reads the email as a request to cancel, and finds Devon’s chart by the address it came from.' },
+          { p: 'does', text: 'Prepares a plan. Nothing changes in the EMR yet.', stop: true },
+          { p: 'clinic', kind: 'queue', k: 'Needs you: approve or reject', who: 'Devon Pike: cancel an appointment', why: 'Cancel Mon Dec 14 at 9:00am with Dr. Hale. Nothing changes until you approve.', quote: '' },
+          { p: 'does', text: 'A staff member approves the plan. Aevon checks everything again, cancels in the EMR and saves a confirmation draft.' },
+          { p: 'clinic', kind: 'draft', k: 'Draft confirmation, waiting for a person to send', text: 'Hi Devon,\n\nYour appointment with Dr. Hale on Mon Dec 14 at 9:00am is cancelled. If you would like a new time, please reply or call the clinic. You can also call us at 416-555-0100.\n\nKind regards,\n' + CLINIC }
+        ] },
+        { id: 'c', label: 'A clinical email', ev: [
+          { p: 'left', mail: { head: 'To the clinic: Question about my medication', text: 'Hi, I have been getting headaches lately and wondered if I should change my medication. Can you let me know? Casey' } },
+          { p: 'does', text: 'Reads the email as a health matter. Aevon never answers those.', stop: true },
+          { p: 'does', text: 'Saves a short draft that only says someone will be in touch, and files the email for a person.', stop: true },
+          { p: 'clinic', kind: 'draft', k: 'Draft reply, waiting for a person to send', text: 'Hi Casey,\n\nThank you for your message. We have passed it to the team at ' + CLINIC + ' and someone will be in touch. You can also call us at 416-555-0100.\n\nKind regards,\n' + CLINIC },
+          { p: 'clinic', kind: 'queue', k: 'Needs you', who: 'Casey Wren: an email needs a person', why: 'The email mentions a health matter. A person reads it.', quote: '' }
+        ] }
+      ] }
+  ];
+
+  var STEP_MS = 1250;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  var cur = { s: 0, v: 0 }, timers = [], shown = 0, animate = true;
+
+  function clearTimers() { while (timers.length) clearTimeout(timers.pop()); }
+
+  function showEvent(e, instant) {
+    var node;
+    if (e.p === 'left') {
+      if (e.mail || e.fax) {
+        var d = e.mail || e.fax;
+        node = el('div', (e.mail ? 'mail' : 'fax') + (d.draft ? ' draft' : ''));
+        node.appendChild(el('div', 'mh', d.head));
+        node.appendChild(el('div', 'mb', d.text));
+        $('s-left').appendChild(node);
+      } else {
+        var scr = $('s-left').querySelector('.scr');
+        if (!scr) { buildPhone(); scr = $('s-left').querySelector('.scr'); }
+        node = el('div', 'bub ' + e.from, e.text);
+        scr.appendChild(node);
+      }
+    } else if (e.p === 'does') {
+      node = el('li', e.stop ? 'stop' : '', e.text);
+      if (e.note) node.appendChild(el('small', '', e.note));
+      $('s-does').appendChild(node);
+    } else {
+      node = clinicCard(e);
+      $('s-clinic').appendChild(node);
+    }
+    if (!instant) node.classList.add('in');
+  }
+
+  function clinicCard(e) {
+    var c = el('div', 'cc ' + e.kind), k = el('div', 'k', e.k);
+    c.appendChild(k);
+    if (e.kind === 'emr' || e.kind === 'note') c.appendChild(el('div', '', e.text));
+    else if (e.kind === 'dash') { c.appendChild(el('div', 'v', e.v)); c.appendChild(el('div', '', e.text)); }
+    else if (e.kind === 'queue') {
+      c.appendChild(el('div', 'w', e.who));
+      c.appendChild(el('div', '', e.why));
+      if (e.quote) c.appendChild(el('div', 'q', '“' + e.quote + '”'));
+    } else if (e.kind === 'draft') c.appendChild(el('div', 'dtx', e.text));
+    else if (e.kind === 'sheet') {
+      var t = el('table'), tb = el('tbody');
+      e.rows.forEach(function (r) {
+        var tr = el('tr', r[2]);
+        tr.appendChild(el('td', 'tm', r[0]));
+        tr.appendChild(el('td', '', r[1]));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      c.appendChild(t);
+    }
+    return c;
+  }
+
+  function buildPhone() {
+    var left = $('s-left');
+    left.textContent = '';
+    var ph = el('div', 'phone'), scr = el('div', 'scr');
+    scr.appendChild(el('div', 'top', CLINIC));
+    ph.appendChild(scr);
+    left.appendChild(ph);
+  }
+
+  function resetStage() {
+    var v = S[cur.s].variants[cur.v];
+    var usesPhone = v.ev.some(function (e) { return e.p === 'left' && e.from; });
+    $('s-left').textContent = '';
+    if (usesPhone) buildPhone();
+    $('s-does').textContent = '';
+    $('s-clinic').textContent = '';
+    shown = 0;
+  }
+
+  function status(msg) { $('status').textContent = msg; }
+
+  function play(instant) {
+    clearTimers();
+    resetStage();
+    var ev = S[cur.s].variants[cur.v].ev;
+    if (instant || reduce) {
+      ev.forEach(function (e) { showEvent(e, true); });
+      shown = ev.length;
+      status('All ' + ev.length + ' steps are shown. Choose Replay to watch them one at a time.');
+      return;
+    }
+    status('Playing, step 1 of ' + ev.length);
+    ev.forEach(function (e, i) {
+      timers.push(setTimeout(function () {
+        showEvent(e, false);
+        shown = i + 1;
+        status(i + 1 === ev.length ? 'Done. Replay it, or choose another example.' : 'Playing, step ' + (i + 2) + ' of ' + ev.length);
+      }, i * STEP_MS + (i === 0 ? 150 : 0)));
+    });
+  }
+
+  function textVersion() {
+    var ol = $('textlist'), ev = S[cur.s].variants[cur.v].ev;
+    ol.textContent = '';
+    ev.forEach(function (e) {
+      var li = el('li'), who, body;
+      if (e.p === 'left' && e.from) { who = e.from === 'clinic' ? 'The clinic texts: ' : 'The patient texts: '; body = '“' + e.text + '”'; }
+      else if (e.p === 'left' && e.mail) { who = 'The patient emails the clinic. '; body = e.mail.head + '. “' + e.mail.text + '”'; }
+      else if (e.p === 'left') { who = 'A fax arrives. '; body = e.fax.text.replace(/\n/g, ' / '); }
+      else if (e.p === 'does') { who = 'Aevon: '; body = e.text + (e.note ? ' ' + e.note : ''); }
+      else if (e.kind === 'sheet') { who = 'Day sheet (' + e.k + '): '; body = e.rows.map(function (r) { return r[0] + ' ' + r[1]; }).join('; '); }
+      else if (e.kind === 'queue') { who = 'Clinic side, ' + e.k + ': '; body = e.who + '. ' + e.why + (e.quote ? ' The patient wrote “' + e.quote + '”.' : ''); }
+      else if (e.kind === 'draft') { who = 'Clinic side, ' + e.k + ': '; body = '“' + e.text.replace(/\n+/g, ' ') + '”'; }
+      else if (e.kind === 'dash') { who = 'Dashboard: '; body = e.v + ' ' + e.text + '.'; }
+      else { who = 'Clinic side: '; body = e.text; }
+      var b = el('b', '', who);
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(body));
+      ol.appendChild(li);
+    });
+  }
+
+  function renderVariants() {
+    var box = $('vars'), vs = S[cur.s].variants;
+    box.textContent = '';
+    if (vs.length < 2 || !vs[0].label) return;
+    vs.forEach(function (v, i) {
+      var b = el('button', 'var', v.label);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(i === cur.v));
+      b.addEventListener('click', function () { cur.v = i; select(cur.s, i, false); });
+      box.appendChild(b);
+    });
+  }
+
+  function select(si, vi, scroll) {
+    cur.s = si; cur.v = vi;
+    var s = S[si];
+    Array.prototype.forEach.call($('cards').children, function (b, i) { b.setAttribute('aria-pressed', String(i === si)); });
+    $('p-title').textContent = s.title;
+    $('p-shows').textContent = s.shows;
+    $('h-left').textContent = s.left;
+    $('who-left').textContent = s.who;
+    renderVariants();
+    textVersion();
+    play(false);
+    if (scroll && window.innerWidth < 1100) { $('player').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  }
+
+  S.forEach(function (s, i) {
+    var b = el('button', 'sc');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.appendChild(el('span', 'n', 'Example ' + (i + 1)));
+    b.appendChild(el('span', 't', s.title));
+    b.appendChild(el('span', 'd', s.shows));
+    b.addEventListener('click', function () { select(i, 0, true); });
+    $('cards').appendChild(b);
+  });
+  $('replay').addEventListener('click', function () { play(false); });
+  $('skip').addEventListener('click', function () { play(true); });
+  select(0, 0, false);
+})();
+</script>
+<noscript><p style="padding:24px;text-align:center;color:#B7BDB5">The examples on this page need JavaScript to play. They are scripted examples with fictional names. <a href="/">Back to Aevon Health</a></p></noscript>
+</body>
+</html>
