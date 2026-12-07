@@ -15,14 +15,11 @@ const many = (n) => (n === 1 ? 'one time' : n === 2 ? 'two times' : `${n} times`
 const numbers = (n) => (n <= 1 ? '1' : n === 2 ? '1 or 2' : '1, 2 or 3');
 const callUs = (phone, lead = 'You can also call us at') => (phone ? ` ${lead} ${phone}.` : '');
 
-/** "Reply 1 for Wed Dec 30 at 9:00am, 2 for Thu Dec 31 at 9:00am, or 3 for Fri Jan 1 at 1:00pm." */
-function choices(offers) {
-  const parts = offers.map((o, i) => `${i + 1} for ${at(o)}`);
-  if (parts.length === 1) return `Reply ${parts[0]}.`;
-  if (parts.length === 2) return `Reply ${parts[0]} or ${parts[1]}.`;
-  return `Reply ${parts.slice(0, -1).join(', ')}, or ${parts.at(-1)}.`;
-}
-const stacked = (offers) => offers.map((o, i) => `${i + 1}) ${at(o)}`).join('\n');
+/** One time per line: "1) Wed Dec 30, 9:00am". */
+const slot = (o) => friendlyAt(o.start).replace(' at ', ', ');
+const stacked = (offers) => offers.map((o, i) => `${i + 1}) ${slot(o)}`).join('\n');
+/** "Open times:\n1) ...\n2) ...\nReply with the number or the time." */
+const choices = (offers) => `Open times:\n${stacked(offers)}\nReply with the number or the time.`;
 
 const OTHER_SMS = 'Reply OTHER for different times, or STOP to opt out.';
 const fewNote = (offers, word = 'open right now') => (offers.length < 3 ? ` We only have ${many(offers.length)} ${word}.` : '');
