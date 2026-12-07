@@ -346,7 +346,7 @@
           { p: 'left', from: 'patient', text: 'Can I move my appointment to a different day?' },
           { p: 'does', text: 'Reads this as a request to move an appointment, and finds it in the EMR.' },
           { p: 'does', text: 'Finds three open times with the same doctor. Nothing changes until the patient picks.' },
-          { p: 'left', from: 'clinic', text: 'Hi Anika, this is the automated assistant at ' + CLINIC + '. To move your appointment on Mon Dec 14 9am with Dr. Hale: Reply 1 for Mon Dec 14 at 9:15am, 2 for Tue Dec 15 at 1:15pm, or 3 for Wed Dec 16 at 9:00am. Reply OTHER for different times, or STOP to opt out. Nothing changes until you pick.' },
+          { p: 'left', from: 'clinic', text: 'Hi Anika, this is the automated assistant at ' + CLINIC + '. To move your appointment on Mon Dec 14 9am with Dr. Hale:\n1) Mon Dec 14, 9:15am\n2) Tue Dec 15, 1:15pm\n3) Wed Dec 16, 9:00am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out. Nothing changes until you pick.' },
           { p: 'left', from: 'patient', text: '2' },
           { p: 'does', text: 'Books the new time first, then cancels the old one, so the patient is never left without an appointment.' },
           { p: 'left', from: 'clinic', text: 'Your appointment is moved to Tue Dec 15 at 1:15pm with Dr. Hale at ' + CLINIC + '. Your earlier time on Mon Dec 14 at 9:00am is cancelled.' },
