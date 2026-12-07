@@ -242,7 +242,7 @@
         { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale creates a task for Priya Nair: "Follow-up in 6 weeks, 15 min". It is assigned to Aevon.' },
         { p: 'does', text: 'Picks up the task and checks that Priya agreed to be texted.' },
         { p: 'does', text: 'Finds three open times in Dr. Hale’s real schedule.' },
-        { p: 'left', from: 'clinic', text: 'Hi Priya, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:00pm, or 3 for Wed Jan 20 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'clinic', text: 'Hi Priya, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Open times:\n1) Mon Jan 18, 9:30am\n2) Tue Jan 19, 1:00pm\n3) Wed Jan 20, 9:00am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
         { p: 'left', from: 'patient', text: '2' },
         { p: 'does', text: 'Reads "2" as option 2: Tue Jan 19 at 1:00pm.' },
         { p: 'does', text: 'Checks the time is still free, then books it in the EMR.' },
@@ -259,7 +259,7 @@
         { id: 'a', label: '"thurs 230"', ev: [
           { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Marcus Bell is with Aevon.' },
           { p: 'does', text: 'Finds three open times and texts them.' },
-          { p: 'left', from: 'clinic', text: 'Hi Marcus, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Tue Jan 19 at 9:15am, 2 for Wed Jan 20 at 1:00pm, or 3 for Thu Jan 21 at 2:30pm. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'clinic', text: 'Hi Marcus, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Open times:\n1) Tue Jan 19, 9:15am\n2) Wed Jan 20, 1:00pm\n3) Thu Jan 21, 2:30pm\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
           { p: 'left', from: 'patient', text: 'thurs 230' },
           { p: 'does', text: 'Reads "thurs 230" as Thursday at 2:30pm. That matches exactly one offered time: option 3.', note: 'If a reply matched no offered time, or more than one, Aevon would not guess. It would ask again or pass it to a person.' },
           { p: 'does', text: 'Checks the time is still free, books it and closes the task.' },
@@ -269,11 +269,11 @@
         { id: 'b', label: '"mornings next week"', ev: [
           { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s task for Helen Park: "Follow-up in 2 weeks, 15 min". It is with Aevon.' },
           { p: 'does', text: 'Finds three open times and texts them.' },
-          { p: 'left', from: 'clinic', text: 'Hi Helen, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Dec 21 at 9:15am, 2 for Tue Dec 22 at 1:00pm, or 3 for Wed Dec 23 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'clinic', text: 'Hi Helen, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Open times:\n1) Mon Dec 21, 9:15am\n2) Tue Dec 22, 1:00pm\n3) Wed Dec 23, 9:00am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
           { p: 'left', from: 'patient', text: 'mornings next week' },
           { p: 'does', text: 'Reads this as a request for other times: mornings only, the week of Dec 14.' },
           { p: 'does', text: 'Looks at the real schedule again, with the same rules, and offers only new times.' },
-          { p: 'left', from: 'clinic', text: 'Here are three different times with Dr. Hale. Reply 1 for Wed Dec 16 at 9:00am, 2 for Thu Dec 17 at 9:00am, or 3 for Fri Dec 18 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'clinic', text: 'Here are three different times with Dr. Hale:\n1) Wed Dec 16, 9:00am\n2) Thu Dec 17, 9:00am\n3) Fri Dec 18, 9:00am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
           { p: 'left', from: 'patient', text: '2' },
           { p: 'does', text: 'Books Thu Dec 17 at 9:00am and texts the confirmation.' },
           { p: 'clinic', kind: 'sheet', k: 'Dr. Hale’s day sheet, Thu Dec 17', rows: [['8:45am', 'Open', 'dim'], ['9:00am', 'Helen Park, follow-up (booked by Aevon)', 'new'], ['9:15am', 'Open', 'dim']] }
@@ -286,7 +286,7 @@
       variants: [{ id: 'v', label: '', ev: [
         { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Sam Ellery is with Aevon.' },
         { p: 'does', text: 'Finds three open times and texts them.' },
-        { p: 'left', from: 'clinic', text: 'Hi Sam, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:00pm, or 3 for Wed Jan 20 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'clinic', text: 'Hi Sam, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Open times:\n1) Mon Jan 18, 9:30am\n2) Tue Jan 19, 1:00pm\n3) Wed Jan 20, 9:00am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
         { p: 'left', from: 'patient', text: '2 works, and is there parking?' },
         { p: 'does', text: 'Reads two requests: a choice of option 2, and a question about parking.' },
         { p: 'does', text: 'The choice is clear, so it books Tue Jan 19 at 1:00pm.' },
@@ -302,7 +302,7 @@
       variants: [{ id: 'v', label: '', ev: [
         { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Noor Haddad is with Aevon.' },
         { p: 'does', text: 'Finds three open times and texts them.' },
-        { p: 'left', from: 'clinic', text: 'Hi Noor, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:00pm, or 3 for Wed Jan 20 at 9:15am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'clinic', text: 'Hi Noor, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Open times:\n1) Mon Jan 18, 9:30am\n2) Tue Jan 19, 1:00pm\n3) Wed Jan 20, 9:15am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
         { p: 'left', from: 'patient', text: 'my chest hurts' },
         { p: 'does', text: 'Sees that this is not a booking answer. It is about health, so Aevon does not try to answer it.', stop: true },
         { p: 'does', text: 'Books nothing. Gives no advice. Hands the task to the front desk with the patient’s own words.', stop: true },
@@ -317,7 +317,7 @@
       variants: [{ id: 'v', label: '', ev: [
         { p: 'clinic', kind: 'emr', k: 'In the EMR', text: 'Dr. Hale’s follow-up task for Leo Marsh is with Aevon.' },
         { p: 'does', text: 'Finds three open times and texts them.' },
-        { p: 'left', from: 'clinic', text: 'Hi Leo, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Reply 1 for Mon Jan 18 at 9:30am, 2 for Tue Jan 19 at 1:15pm, or 3 for Wed Jan 20 at 9:00am. Reply OTHER for different times, or STOP to opt out.' },
+        { p: 'left', from: 'clinic', text: 'Hi Leo, this is the automated assistant at ' + CLINIC + '. Dr. Hale would like to see you for a follow-up visit. Open times:\n1) Mon Jan 18, 9:30am\n2) Tue Jan 19, 1:15pm\n3) Wed Jan 20, 9:00am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
         { p: 'left', from: 'patient', text: 'stop' },
         { p: 'does', text: 'Reads "stop" as a request for no more messages.' },
         { p: 'does', text: 'Removes consent for texts and email on the spot.' },
@@ -364,7 +364,7 @@
           { p: 'does', text: 'Finds exactly one chart that matches, and the date of birth agrees.' },
           { p: 'does', text: 'Files the fax to that chart and creates a task with a reference code only. No patient details go in the task.' },
           { p: 'does', text: 'Checks that Priya agreed to be texted, finds three consult times and texts them.' },
-          { p: 'left', from: 'clinic', text: 'Hi Priya, this is the automated assistant at ' + CLINIC + '. Dr. Larkspur referred you to Dr. Hale for a consultation. Reply 1 for Mon Dec 14 at 9:00am, 2 for Tue Dec 15 at 3:30pm, or 3 for Wed Dec 16 at 10:30am. Reply OTHER for different times, or STOP to opt out.' },
+          { p: 'left', from: 'clinic', text: 'Hi Priya, this is the automated assistant at ' + CLINIC + '. Dr. Larkspur referred you to Dr. Hale for a consultation. Open times:\n1) Mon Dec 14, 9:00am\n2) Tue Dec 15, 3:30pm\n3) Wed Dec 16, 10:30am\nReply with the number or the time. Reply OTHER for different times, or STOP to opt out.' },
           { p: 'left', from: 'patient', text: '2' },
           { p: 'does', text: 'Books the consult for Tue Dec 15 at 3:30pm.' },
           { p: 'does', text: 'Leaves the acknowledgement to the referring office for the front desk. Aevon never sends it.', stop: true },
