@@ -23,7 +23,6 @@ Full version with the complete text of the Aevon Health home page and the Cadre 
 - [How to fill a cancelled appointment in OSCAR EMR](https://aevon.ca/oscar-emr-fill-cancelled-appointments.html): step by step using OSCAR's Waiting List and make appt, the limits of the manual way, and the cancellation backfill from Aevon Health
 - [How to track referrals with no response in OSCAR EMR](https://aevon.ca/oscar-emr-referral-follow-up.html): using OSCAR's Consultations screen, what each status means, when rows turn red, how to create a follow-up tickler, and the referral chase list from Aevon Health
 - [How clinics can answer patient appointment emails faster](https://aevon.ca/clinic-answer-patient-appointment-emails-faster.html): a front desk routine (fixed inbox checks, sorting by request, replies that offer real times, saved replies), what Ontario and BC bodies say about consent and keeping health details out of email, and what Aevon Health does with clinic inbox email.
-- [How to get faxed referrals booked faster](https://aevon.ca/faxed-referrals-booked-faster.html): a guide for specialist clinic office managers: one owner for the fax queue, written triage rules, a standard intake checklist, offering open times by text or email, notes back to the referring office, tracking days from fax to booked visit, and what Aevon Health automates.
 - [Privacy](https://aevon.ca/privacy.html)
 
 ## Contact
