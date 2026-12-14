@@ -24,12 +24,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=3" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M9R5SHY2LD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-M9R5SHY2LD');
+  </script>
   <style>
     nav { position: static; border-bottom: 1px solid var(--line); }
     main { padding: 64px 0 96px; }
     .emr { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; margin: 18px 0 0; padding: 0; }
     .emr li { background: var(--bg-2); padding: 18px 20px; font-family: var(--f-display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
     .emr li.now { color: var(--accent); }
+    .emr a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .group { margin-top: 44px; }
     .group h2 { font-size: 22px; }
     .faq { max-width: 70ch; margin-top: 56px; }
@@ -93,7 +102,7 @@
         <li>OSCAR Pro</li>
         <li>OpenOSP</li>
         <li>Juno EMR</li>
-        <li>TELUS CHR</li>
+        <li><a href="telus-chr-text-email-booking.html">TELUS CHR</a></li>
         <li>TELUS Med Access</li>
         <li>Avaros</li>
         <li>MYLE</li>
