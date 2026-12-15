@@ -25,6 +25,8 @@ Full version with the complete text of the Aevon Health home page and the Cadre 
 - [How clinics can answer patient appointment emails faster](https://aevon.ca/clinic-answer-patient-appointment-emails-faster.html): a front desk routine (fixed inbox checks, sorting by request, replies that offer real times, saved replies), what Ontario and BC bodies say about consent and keeping health details out of email, and what Aevon Health does with clinic inbox email.
 - [EMRs Aevon Health works with](https://aevon.ca/emrs.html): works with OSCAR; can integrate with other web-based EMRs in Canada and the US, listed by name, with setup confirmed during onboarding
 - [Text and email booking for TELUS CHR clinics](https://aevon.ca/telus-chr-text-email-booking.html): Aevon Health can integrate with TELUS CHR (formerly InputHealth) through the CHR Enterprise API where TELUS has enabled it, otherwise its own CHR user account; setup confirmed during onboarding
+- [Text and email booking for Juno EMR clinics](https://aevon.ca/juno-emr-text-email-booking.html): Aevon Health can integrate with Juno EMR; doctors assign follow-up ticklers to the Aevon user; works alongside MyHealthAccess
+- [Text and email booking for TELUS Med Access clinics](https://aevon.ca/med-access-text-email-booking.html): Aevon Health can integrate with TELUS Med Access through its own user account; works alongside online booking add-ons
 - [Privacy](https://aevon.ca/privacy.html)
 
 ## Contact
